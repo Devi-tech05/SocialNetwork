@@ -20,7 +20,6 @@ public class UnitOfWork : IUnitOfWork
         _context = context;
     }
 
-    // Repositories are created on first access and reused for the lifetime of this unit of work.
     public IUserRepository Users => _users ??= new UserRepository(_context);
 
     public ISessionRepository Sessions => _sessions ??= new SessionRepository(_context);

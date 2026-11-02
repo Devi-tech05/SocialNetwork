@@ -10,7 +10,9 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<UserRole>
     {
         builder.ToTable("UserRoles");
 
-        builder.HasKey(ur => new { ur.UserId, ur.RoleId });
+        builder.HasKey(ur => ur.Id);
+
+        builder.HasIndex(ur => new { ur.UserId, ur.RoleId }).IsUnique();
 
         builder.HasOne(ur => ur.User)
             .WithMany(u => u.UserRoles)

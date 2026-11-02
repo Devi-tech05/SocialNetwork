@@ -14,6 +14,7 @@ public class SessionRepository : BaseRepository<Session>, ISessionRepository
     public Task<Session?> GetByTokenHashWithUserAsync(byte[] tokenHash, CancellationToken cancellationToken = default)
     {
         return DbSet
+            .AsNoTracking()
             .Include(s => s.User)
             .ThenInclude(u => u.UserRoles)
             .ThenInclude(ur => ur.Role)

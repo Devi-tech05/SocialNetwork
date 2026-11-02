@@ -4,7 +4,7 @@ namespace SocialNetwork.Auth.Entities.Interfaces;
 
 public interface IBaseRepository<TEntity> where TEntity : class
 {
-    Task<TEntity?> GetByIdAsync(object id, CancellationToken cancellationToken = default);
+    Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default);
 

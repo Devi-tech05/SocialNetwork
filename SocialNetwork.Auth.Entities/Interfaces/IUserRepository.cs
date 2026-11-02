@@ -7,4 +7,6 @@ public interface IUserRepository : IBaseRepository<User>
     Task<bool> ExistsByNormalizedEmailAsync(string normalizedEmail, CancellationToken cancellationToken = default);
 
     Task<User?> GetWithRolesAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task RegisterFailedLoginAsync(Guid userId, int maxAttempts, DateTime lockoutUntil, CancellationToken ct = default);
 }
