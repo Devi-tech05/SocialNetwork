@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.9.12128.139 oobstable
+VisualStudioVersion = 18.9.12128.139
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Entities", "SocialNetwork.Auth.Entities\SocialNetwork.Auth.Entities.csproj", "{2223B0A0-8CAD-4612-A616-0CF878CAE6DD}"
 EndProject
@@ -18,6 +18,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{F198C6F0-3DB6-4CE5-8A56-4D07D489012C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Auth", "Auth", "{1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNewtork.Auth.Contracts", "Contracts\SocialNewtork.Auth.Contracts.csproj", "{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -101,6 +103,18 @@ Global
 		{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7}.Release|x64.Build.0 = Release|Any CPU
 		{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7}.Release|x86.ActiveCfg = Release|Any CPU
 		{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7}.Release|x86.Build.0 = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|x64.Build.0 = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Debug|x86.Build.0 = Debug|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|x64.ActiveCfg = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|x64.Build.0 = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|x86.ActiveCfg = Release|Any CPU
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -113,6 +127,7 @@ Global
 		{71DE4168-BF98-4E5E-9483-A432D9DBDF7E} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
 		{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
 		{F198C6F0-3DB6-4CE5-8A56-4D07D489012C} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
+		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {95DE9DAB-B514-4C6E-9BCB-434762CC9E70}
