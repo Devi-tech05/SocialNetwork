@@ -1,6 +1,9 @@
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using SocialNetwork.Auth.Repositories.Data;
+using SocialNetwork.Auth.Entities.Exceptions;
 using SocialNetwork.Auth.Entities.Interfaces;
+using SocialNetwork.Auth.Repositories.Data;
 
 namespace SocialNetwork.Auth.Repositories.Implementations;
 
@@ -32,7 +35,14 @@ public class UnitOfWork : IUnitOfWork
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        return _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            return _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (IsUniqueViolation(ex))
+        {
+            throw new DuplicateKeyException("A duplicate key error occurred.", ex);
+        }
     }
 
     public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
@@ -80,4 +90,7 @@ public class UnitOfWork : IUnitOfWork
         await _transaction.DisposeAsync();
         _transaction = null;
     }
+
+    private static bool IsUniqueViolation(DbUpdateException ex) =>
+    ex.InnerException is SqlException { Number: 2601 or 2627 }; // 2601 დუპლიკატი ინდექსში, 2627 დუპლიკატი constraint-ში ან primary key-ში
 }

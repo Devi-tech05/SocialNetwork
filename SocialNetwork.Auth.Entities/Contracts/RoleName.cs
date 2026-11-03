@@ -1,0 +1,7 @@
+﻿namespace SocialNetwork.Auth.Entities.Constants;
+
+public static class RoleNames
+{
+    public const string User = "User";
+    public const string SuperAdmin = "SuperAdmin";
+}

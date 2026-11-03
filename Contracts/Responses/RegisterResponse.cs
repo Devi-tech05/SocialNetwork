@@ -4,9 +4,5 @@ using System.Text;
 
 namespace SocialNewtork.Auth.Contracts.Responses
 {
-    public sealed record RegisterResponse
-    {
-        public Guid UserId;
-        
-    }
+    public sealed record RegisterResponse(Guid UserId);
 }
