@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using SocialNetwork.Auth.Entities.Exceptions;
 using SocialNetwork.Auth.Entities.Interfaces;
-using SocialNetwork.Auth.Repositories.Data;
+using SocialNetwork.Auth.Repositories.Database;
 using SocialNetwork.Auth.Repositories;
 
 namespace SocialNetwork.Auth.Repositories;
@@ -34,11 +34,11 @@ public class UnitOfWork : IUnitOfWork
 
     public IOutboxMessageRepository OutboxMessages => _outboxMessages ??= new OutboxMessageRepository(_context);
 
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try
         {
-            return _context.SaveChangesAsync(cancellationToken);
+            return await _context.SaveChangesAsync(cancellationToken);
         }
         catch (DbUpdateException ex) when (IsUniqueViolation(ex))
         {
@@ -65,7 +65,7 @@ public class UnitOfWork : IUnitOfWork
 
         try
         {
-            await _context.SaveChangesAsync(cancellationToken);
+            await SaveChangesAsync(cancellationToken);
             await _transaction.CommitAsync(cancellationToken);
         }
         catch

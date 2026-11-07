@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SocialNewtork.Auth.Contracts.Responses
+namespace SocialNetwork.Auth.Contracts.Responses
 {
     public sealed record RegisterResponse(Guid UserId);
 }

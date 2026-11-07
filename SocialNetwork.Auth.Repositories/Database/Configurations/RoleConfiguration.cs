@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SocialNetwork.Auth.Entities;
 
-namespace SocialNetwork.Auth.Repositories.Data.Configurations;
+namespace SocialNetwork.Auth.Repositories.Database.Configurations;
 
 public class RoleConfiguration : IEntityTypeConfiguration<Role>
 {

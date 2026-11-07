@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SocialNewtork.Auth.Contracts.Requests
+namespace SocialNetwork.Auth.Contracts.Requests
 {
     public sealed record RegisterRequest
     {

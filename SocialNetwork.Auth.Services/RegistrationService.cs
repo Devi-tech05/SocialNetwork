@@ -1,5 +1,5 @@
-﻿using SocialNewtork.Auth.Contracts.Requests;
-using SocialNewtork.Auth.Contracts.Responses;
+﻿using SocialNetwork.Auth.Contracts.Requests;
+using SocialNetwork.Auth.Contracts.Responses;
 using SocialNetwork.Auth.Services.Interfaces;
 using SocialNetwork.Auth.Entities.Interfaces;
 using SocialNetwork.Auth.Services.Exceptions;

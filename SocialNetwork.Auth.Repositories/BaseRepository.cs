@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Auth.Repositories.Data;
+using SocialNetwork.Auth.Repositories.Database;
 using SocialNetwork.Auth.Entities.Interfaces;
 
 namespace SocialNetwork.Auth.Repositories;

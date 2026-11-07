@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Contracts\SocialNewtork.Auth.Contracts.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
     <ProjectReference Include="..\SocialNetwork.Auth.Entities\SocialNetwork.Auth.Entities.csproj" />
   </ItemGroup>
 

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SocialNetwork.Auth.Entities;
 
-namespace SocialNetwork.Auth.Repositories.Data;
+namespace SocialNetwork.Auth.Repositories.Database;
 
 public class AuthDbContext : DbContext
 {
