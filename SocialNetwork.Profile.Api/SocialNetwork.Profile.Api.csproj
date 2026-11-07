@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SocialNetwork.Profile.Services\SocialNetwork.Profile.Services.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Repositories\SocialNetwork.Profile.Repositories.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Contracts\SocialNetwork.Profile.Contracts.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
