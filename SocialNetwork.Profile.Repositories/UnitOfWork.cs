@@ -85,7 +85,6 @@ public class UnitOfWork : IUnitOfWork
         _transaction = null;
     }
 
-    // 2601 დუპლიკატი ინდექსში, 2627 დუპლიკატი constraint-ში ან primary key-ში
     private static bool IsUniqueViolation(DbUpdateException ex) =>
         ex.InnerException is SqlException { Number: 2601 or 2627 };
 }

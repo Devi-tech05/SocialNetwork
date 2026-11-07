@@ -31,7 +31,6 @@ namespace SocialNetwork.Profile.Services.Profiles
             return Map(profile);
         }
 
-        // userId მხოლოდ token-დან მოდის, ამიტომ იუზერი მხოლოდ საკუთარ პროფილს ცვლის.
         public async Task<UserProfileResponse> UpdateMyAsync(Guid userId, UpdateProfileRequest request, CancellationToken ct)
         {
             var normalized = Normalize(request);

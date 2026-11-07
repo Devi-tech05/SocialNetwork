@@ -6,7 +6,6 @@ namespace SocialNetwork.Profile.Services
 {
     public static class DependencyInjection
     {
-        // სერვისები internal-ია, ამიტომ რეგისტრაცია აქ ხდება და Api მხოლოდ ინტერფეისებს ხედავს.
         public static IServiceCollection AddProfileServices(this IServiceCollection services)
         {
             services.TryAddSingleton(TimeProvider.System);

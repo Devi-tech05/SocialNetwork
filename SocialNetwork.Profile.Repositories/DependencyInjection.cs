@@ -11,7 +11,6 @@ public static class DependencyInjection
     {
         services.AddDbContext<ProfileDbContext>(options => options.UseSqlServer(connectionString));
 
-        // რეპოზიტორებს UnitOfWork თავად ქმნის (Lazy), ამიტომ მხოლოდ ის რეგისტრირდება.
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
