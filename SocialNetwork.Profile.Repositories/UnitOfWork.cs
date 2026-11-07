@@ -12,17 +12,20 @@ public class UnitOfWork : IUnitOfWork
     private readonly ProfileDbContext _context;
     private IDbContextTransaction? _transaction;
 
-    private IUserProfileRepository? _profiles;
-    private IInboxMessageRepository? _inboxMessages;
+    private readonly Lazy<IUserProfileRepository> _profiles;
+    private readonly Lazy<IInboxMessageRepository> _inboxMessages;
 
     public UnitOfWork(ProfileDbContext context)
     {
         _context = context;
+
+        _profiles = new Lazy<IUserProfileRepository>(() => new UserProfileRepository(context));
+        _inboxMessages = new Lazy<IInboxMessageRepository>(() => new InboxMessageRepository(context));
     }
 
-    public IUserProfileRepository Profiles => _profiles ??= new UserProfileRepository(_context);
+    public IUserProfileRepository Profiles => _profiles.Value;
 
-    public IInboxMessageRepository InboxMessages => _inboxMessages ??= new InboxMessageRepository(_context);
+    public IInboxMessageRepository InboxMessages => _inboxMessages.Value;
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
