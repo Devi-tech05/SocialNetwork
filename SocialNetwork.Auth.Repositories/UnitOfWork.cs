@@ -4,8 +4,9 @@ using Microsoft.EntityFrameworkCore.Storage;
 using SocialNetwork.Auth.Entities.Exceptions;
 using SocialNetwork.Auth.Entities.Interfaces;
 using SocialNetwork.Auth.Repositories.Data;
+using SocialNetwork.Auth.Repositories;
 
-namespace SocialNetwork.Auth.Repositories.Implementations;
+namespace SocialNetwork.Auth.Repositories;
 
 public class UnitOfWork : IUnitOfWork
 {

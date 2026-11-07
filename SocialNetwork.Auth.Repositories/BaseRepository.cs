@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using SocialNetwork.Auth.Repositories.Data;
 using SocialNetwork.Auth.Entities.Interfaces;
 
-namespace SocialNetwork.Auth.Repositories.Implementations;
+namespace SocialNetwork.Auth.Repositories;
 
 public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : class
 {

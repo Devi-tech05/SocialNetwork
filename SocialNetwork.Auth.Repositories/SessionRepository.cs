@@ -3,7 +3,7 @@ using SocialNetwork.Auth.Entities;
 using SocialNetwork.Auth.Repositories.Data;
 using SocialNetwork.Auth.Entities.Interfaces;
 
-namespace SocialNetwork.Auth.Repositories.Implementations;
+namespace SocialNetwork.Auth.Repositories;
 
 public class SessionRepository : BaseRepository<Session>, ISessionRepository
 {
