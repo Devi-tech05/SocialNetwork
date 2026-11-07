@@ -81,7 +81,6 @@ internal abstract class MessagingServiceBase
         return new RequestValidateException(new Dictionary<string, string[]> { [field] = [message] });
     }
 
-    // TODO: write the audit entry through an Outbox in the same transaction (needs a migration).
     protected async Task SaveAsync(AdminAuditEntry? auditEntry, CancellationToken ct)
     {
         if (auditEntry is null)
