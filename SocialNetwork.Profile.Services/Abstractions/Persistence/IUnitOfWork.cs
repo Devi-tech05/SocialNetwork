@@ -1,4 +1,4 @@
-namespace SocialNetwork.Profile.Entities.Interfaces;
+namespace SocialNetwork.Profile.Services.Abstractions.Persistence;
 
 public interface IUnitOfWork
 {

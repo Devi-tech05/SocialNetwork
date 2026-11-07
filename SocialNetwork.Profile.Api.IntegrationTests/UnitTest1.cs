@@ -1,4 +1,4 @@
-﻿namespace SocialNetwork.Profile.IntegrationTests;
+﻿namespace SocialNetwork.Profile.Api.IntegrationTests;
 
 public class UnitTest1
 {

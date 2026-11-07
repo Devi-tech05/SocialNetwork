@@ -1,8 +1,8 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using SocialNetwork.Profile.Entities.Exceptions;
-using SocialNetwork.Profile.Entities.Interfaces;
+using SocialNetwork.Profile.Services.Exceptions;
+using SocialNetwork.Profile.Services.Abstractions.Persistence;
 using SocialNetwork.Profile.Repositories.Database;
 
 namespace SocialNetwork.Profile.Repositories;

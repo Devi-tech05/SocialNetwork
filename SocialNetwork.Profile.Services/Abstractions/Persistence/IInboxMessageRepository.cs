@@ -1,4 +1,6 @@
-namespace SocialNetwork.Profile.Entities.Interfaces;
+using SocialNetwork.Profile.Entities;
+
+namespace SocialNetwork.Profile.Services.Abstractions.Persistence;
 
 public interface IInboxMessageRepository : IBaseRepository<InboxMessage>
 {

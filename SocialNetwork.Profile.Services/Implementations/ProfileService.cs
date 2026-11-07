@@ -1,12 +1,12 @@
 ﻿using SocialNetwork.Profile.Contracts.Requests;
 using SocialNetwork.Profile.Contracts.Responses;
 using SocialNetwork.Profile.Entities;
-using SocialNetwork.Profile.Entities.Interfaces;
+using SocialNetwork.Profile.Services.Abstractions.Persistence;
 using SocialNetwork.Profile.Services.Exceptions;
 
-namespace SocialNetwork.Profile.Services
+namespace SocialNetwork.Profile.Services.Profiles
 {
-    public class ProfileService
+    internal sealed class ProfileService : IProfileService
     {
         private const int NameMinLength = 2;
         private const int NameMaxLength = 50;

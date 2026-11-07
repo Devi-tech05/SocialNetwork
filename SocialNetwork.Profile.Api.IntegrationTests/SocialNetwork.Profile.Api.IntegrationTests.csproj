@@ -18,4 +18,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SocialNetwork.Profile.Api\SocialNetwork.Profile.Api.csproj" />
+  </ItemGroup>
+
 </Project>

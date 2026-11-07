@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Profile.Entities.Interfaces;
+using SocialNetwork.Profile.Services.Abstractions.Persistence;
 using SocialNetwork.Profile.Repositories.Database;
 
 namespace SocialNetwork.Profile.Repositories;

@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace SocialNetwork.Profile.Entities.Interfaces;
+namespace SocialNetwork.Profile.Services.Abstractions.Persistence;
 
 public interface IBaseRepository<TEntity> where TEntity : class
 {

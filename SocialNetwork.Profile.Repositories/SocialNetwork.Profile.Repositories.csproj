@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SocialNetwork.Profile.Entities\SocialNetwork.Profile.Entities.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Services\SocialNetwork.Profile.Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>
