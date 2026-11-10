@@ -1,7 +1,17 @@
+using SocialNetwork.Auth.Repositories;
+using SocialNetwork.Auth.Repositories.IntegrationEvents;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddAuthRepositories(
+    builder.Configuration.GetConnectionString("AuthDb")
+        ?? throw new InvalidOperationException("Connection string 'AuthDb' is not configured."));
+
+builder.AddRabbitMQClient("rabbitmq");
+builder.Services.AddHostedService<OutboxProcessor>();
 
 var app = builder.Build();
 

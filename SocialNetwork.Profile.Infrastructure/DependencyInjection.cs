@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using SocialNetwork.Profile.Infrastructure.IntegrationEvents;
 using SocialNetwork.Profile.Infrastructure.Persistence;
 using SocialNetwork.Profile.Application.Abstractions.Persistence;
 
@@ -13,6 +14,8 @@ public static class DependencyInjection
 
         // რეპოზიტორებს UnitOfWork თავად ქმნის (Lazy), ამიტომ მხოლოდ ის რეგისტრირდება.
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddHostedService<AuthEventsConsumer>();
 
         return services;
     }

@@ -11,10 +11,12 @@ public class OutboxMessageRepository : BaseRepository<OutboxMessage>, IOutboxMes
     {
     }
 
+    public const int MaxAttempts = 10;
+
     public async Task<IReadOnlyList<OutboxMessage>> GetUnprocessedAsync(int take, CancellationToken cancellationToken = default)
     {
         return await DbSet
-            .Where(m => m.ProcessedAt == null)
+            .Where(m => m.ProcessedAt == null && m.Attempts < MaxAttempts)
             .OrderBy(m => m.OccurredAt)
             .Take(take)
             .ToListAsync(cancellationToken);

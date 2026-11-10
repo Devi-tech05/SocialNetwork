@@ -3,6 +3,8 @@ using SocialNetwork.Profile.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddRabbitMQClient("rabbitmq");
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
