@@ -1,4 +1,4 @@
-namespace SocialNetwork.Profile.Entities;
+namespace SocialNetwork.Profile.Domain.Common;
 
 public abstract class AuditColumns
 {

@@ -1,10 +1,13 @@
-﻿using SocialNetwork.Profile.Contracts.Requests;
+﻿using System.Text.Json;
+using SocialNetwork.Profile.Contracts.Events;
+using SocialNetwork.Profile.Contracts.Requests;
 using SocialNetwork.Profile.Contracts.Responses;
-using SocialNetwork.Profile.Entities;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
-using SocialNetwork.Profile.Services.Exceptions;
+using SocialNetwork.Profile.Domain.Entities;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
+using SocialNetwork.Profile.Application.Abstractions.Services;
+using SocialNetwork.Profile.Application.Exceptions;
 
-namespace SocialNetwork.Profile.Services.Profiles
+namespace SocialNetwork.Profile.Application.Implementations
 {
     internal sealed class ProfileService : IProfileService
     {
@@ -31,24 +34,24 @@ namespace SocialNetwork.Profile.Services.Profiles
             return Map(profile);
         }
 
-        // userId მხოლოდ token-დან მოდის, ამიტომ იუზერი მხოლოდ საკუთარ პროფილს ცვლის.
         public async Task<UserProfileResponse> UpdateMyAsync(Guid userId, UpdateProfileRequest request, CancellationToken ct)
         {
             var normalized = Normalize(request);
-            var today = DateOnly.FromDateTime(_timeProvider.GetUtcNow().UtcDateTime);
+            var now = _timeProvider.GetUtcNow().UtcDateTime;
 
-            Validate(normalized, today);
+            Validate(normalized, DateOnly.FromDateTime(now));
 
             var profile = await _uow.Profiles.GetByIdAsync(userId, ct)
                 ?? throw new NotFoundException("Profile not found.");
 
-            profile.FirstName = normalized.FirstName;
-            profile.LastName = normalized.LastName;
-            profile.Description = normalized.Description;
-            profile.AvatarUrl = normalized.AvatarUrl;
-            profile.DateOfBirth = normalized.DateOfBirth;
-            profile.Location.City = normalized.City;
-            profile.Location.Country = normalized.Country;
+            var publicDataChanged = HasPublicDataChanged(profile, normalized);
+
+            ApplyChanges(profile, normalized);
+
+            if (publicDataChanged)
+            {
+                await _uow.OutboxMessages.AddAsync(CreateProfileUpdatedMessage(profile, now), ct);
+            }
 
             await _uow.SaveChangesAsync(ct);
 
@@ -129,5 +132,31 @@ namespace SocialNetwork.Profile.Services.Profiles
                 profile.Location.Country,
                 profile.IsActive,
                 profile.RegisteredAt);
+
+        private static bool HasPublicDataChanged(UserProfile profile, UpdateProfileRequest request) =>
+            profile.FirstName != request.FirstName
+            || profile.LastName != request.LastName
+            || profile.AvatarUrl != request.AvatarUrl;
+
+        private static void ApplyChanges(UserProfile profile, UpdateProfileRequest request)
+        {
+            profile.FirstName = request.FirstName;
+            profile.LastName = request.LastName;
+            profile.Description = request.Description;
+            profile.AvatarUrl = request.AvatarUrl;
+            profile.DateOfBirth = request.DateOfBirth;
+            profile.Location.City = request.City;
+            profile.Location.Country = request.Country;
+        }
+
+        private static OutboxMessage CreateProfileUpdatedMessage(UserProfile profile, DateTime now) =>
+            new()
+            {
+                Type = ProfileEvents.ProfileUpdated,
+                UserId = profile.UserId,
+                Payload = JsonSerializer.Serialize(new ProfileUpdatedEvent(
+                    profile.UserId, profile.FirstName, profile.LastName, profile.AvatarUrl, now)),
+                OccurredAt = now
+            };
     }
 }

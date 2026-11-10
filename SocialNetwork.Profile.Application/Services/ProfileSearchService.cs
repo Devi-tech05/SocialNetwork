@@ -1,8 +1,9 @@
 using SocialNetwork.Profile.Contracts.Responses;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
-using SocialNetwork.Profile.Services.Exceptions;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
+using SocialNetwork.Profile.Application.Abstractions.Services;
+using SocialNetwork.Profile.Application.Exceptions;
 
-namespace SocialNetwork.Profile.Services.Profiles
+namespace SocialNetwork.Profile.Application.Implementations
 {
     internal sealed class ProfileSearchService : IProfileSearchService
     {

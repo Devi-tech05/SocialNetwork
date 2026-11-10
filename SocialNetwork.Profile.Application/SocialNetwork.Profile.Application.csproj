@@ -1,8 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
     <ProjectReference Include="..\SocialNetwork.Profile.Contracts\SocialNetwork.Profile.Contracts.csproj" />
-    <ProjectReference Include="..\SocialNetwork.Profile.Entities\SocialNetwork.Profile.Entities.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Domain\SocialNetwork.Profile.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -10,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="SocialNetwork.Profile.Services.Tests" />
+    <InternalsVisibleTo Include="SocialNetwork.Profile.Application.Tests" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,10 +1,12 @@
-namespace SocialNetwork.Profile.Services.Abstractions.Persistence;
+namespace SocialNetwork.Profile.Application.Abstractions.Persistence;
 
 public interface IUnitOfWork
 {
     IUserProfileRepository Profiles { get; }
 
     IInboxMessageRepository InboxMessages { get; }
+
+    IOutboxMessageRepository OutboxMessages { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

@@ -1,4 +1,4 @@
-namespace SocialNetwork.Profile.Services.Exceptions
+namespace SocialNetwork.Profile.Application.Exceptions
 {
     public class RequestValidateException(IReadOnlyDictionary<string, string[]> errors) : Exception("Request validation failed.")
     {

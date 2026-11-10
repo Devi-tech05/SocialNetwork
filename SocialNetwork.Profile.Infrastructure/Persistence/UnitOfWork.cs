@@ -1,11 +1,11 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using SocialNetwork.Profile.Services.Exceptions;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
-using SocialNetwork.Profile.Repositories.Database;
+using SocialNetwork.Profile.Application.Exceptions;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
+using SocialNetwork.Profile.Infrastructure.Persistence.Repositories;
 
-namespace SocialNetwork.Profile.Repositories;
+namespace SocialNetwork.Profile.Infrastructure.Persistence;
 
 public class UnitOfWork : IUnitOfWork
 {
@@ -14,6 +14,7 @@ public class UnitOfWork : IUnitOfWork
 
     private readonly Lazy<IUserProfileRepository> _profiles;
     private readonly Lazy<IInboxMessageRepository> _inboxMessages;
+    private readonly Lazy<IOutboxMessageRepository> _outboxMessages;
 
     public UnitOfWork(ProfileDbContext context)
     {
@@ -21,11 +22,14 @@ public class UnitOfWork : IUnitOfWork
 
         _profiles = new Lazy<IUserProfileRepository>(() => new UserProfileRepository(context));
         _inboxMessages = new Lazy<IInboxMessageRepository>(() => new InboxMessageRepository(context));
+        _outboxMessages = new Lazy<IOutboxMessageRepository>(() => new OutboxMessageRepository(context));
     }
 
     public IUserProfileRepository Profiles => _profiles.Value;
 
     public IInboxMessageRepository InboxMessages => _inboxMessages.Value;
+
+    public IOutboxMessageRepository OutboxMessages => _outboxMessages.Value;
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

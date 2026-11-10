@@ -1,3 +1,3 @@
-﻿namespace SocialNetwork.Auth.Contracts.Events;
+﻿namespace SocialNetwork.Auth.Contracts.Events.Lifecycle;
 
-public record UserRegisteredEvent(Guid UserId, string FirstName, string LastName, DateTime RegisteredAt);
+public sealed record UserRegisteredEvent(Guid UserId, string FirstName, string LastName, DateTime RegisteredAt);

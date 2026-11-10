@@ -1,6 +1,6 @@
 using SocialNetwork.Profile.Contracts.Responses;
 
-namespace SocialNetwork.Profile.Services.Profiles
+namespace SocialNetwork.Profile.Application.Abstractions.Services
 {
     public interface IProfileSearchService
     {

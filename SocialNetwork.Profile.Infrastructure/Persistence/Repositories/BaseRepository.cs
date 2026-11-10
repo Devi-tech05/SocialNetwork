@@ -1,9 +1,9 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
-using SocialNetwork.Profile.Repositories.Database;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
+using SocialNetwork.Profile.Infrastructure.Persistence;
 
-namespace SocialNetwork.Profile.Repositories;
+namespace SocialNetwork.Profile.Infrastructure.Persistence.Repositories;
 
 public abstract class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : class
 {

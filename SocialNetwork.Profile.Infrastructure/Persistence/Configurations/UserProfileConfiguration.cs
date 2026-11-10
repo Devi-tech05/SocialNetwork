@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SocialNetwork.Profile.Entities;
+using SocialNetwork.Profile.Domain.Entities;
 
-namespace SocialNetwork.Profile.Repositories.Database.Configurations;
+namespace SocialNetwork.Profile.Infrastructure.Persistence.Configurations;
 
 public class UserProfileConfiguration : IEntityTypeConfiguration<UserProfile>
 {

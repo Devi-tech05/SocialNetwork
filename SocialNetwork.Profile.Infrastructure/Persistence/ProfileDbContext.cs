@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Profile.Entities;
+using SocialNetwork.Profile.Domain.Common;
+using SocialNetwork.Profile.Domain.Entities;
 
-namespace SocialNetwork.Profile.Repositories.Database;
+namespace SocialNetwork.Profile.Infrastructure.Persistence;
 
 public class ProfileDbContext : DbContext
 {
@@ -14,6 +15,8 @@ public class ProfileDbContext : DbContext
     public DbSet<UserProfile> Profiles => Set<UserProfile>();
 
     public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
+
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

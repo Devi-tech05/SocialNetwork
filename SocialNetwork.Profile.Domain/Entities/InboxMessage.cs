@@ -1,4 +1,4 @@
-namespace SocialNetwork.Profile.Entities;
+namespace SocialNetwork.Profile.Domain.Entities;
 
 public class InboxMessage
 {

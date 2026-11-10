@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using SocialNetwork.Profile.Repositories.Database;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
+using SocialNetwork.Profile.Infrastructure.Persistence;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
 
-namespace SocialNetwork.Profile.Repositories;
+namespace SocialNetwork.Profile.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddProfilePersistence(this IServiceCollection services, string connectionString)
+    public static IServiceCollection AddProfileInfrastructure(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<ProfileDbContext>(options => options.UseSqlServer(connectionString));
 

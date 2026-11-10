@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using SocialNetwork.Profile.Entities;
-using SocialNetwork.Profile.Services.Abstractions.Persistence;
-using SocialNetwork.Profile.Repositories.Database;
+using SocialNetwork.Profile.Domain.Entities;
+using SocialNetwork.Profile.Application.Abstractions.Persistence;
+using SocialNetwork.Profile.Infrastructure.Persistence;
 
-namespace SocialNetwork.Profile.Repositories;
+namespace SocialNetwork.Profile.Infrastructure.Persistence.Repositories;
 
 public class InboxMessageRepository : BaseRepository<InboxMessage>, IInboxMessageRepository
 {

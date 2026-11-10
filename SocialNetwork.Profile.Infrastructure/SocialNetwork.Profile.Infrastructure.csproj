@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\SocialNetwork.Profile.Entities\SocialNetwork.Profile.Entities.csproj" />
-    <ProjectReference Include="..\SocialNetwork.Profile.Services\SocialNetwork.Profile.Services.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Domain\SocialNetwork.Profile.Domain.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Profile.Application\SocialNetwork.Profile.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

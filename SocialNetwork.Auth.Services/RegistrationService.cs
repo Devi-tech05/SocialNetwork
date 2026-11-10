@@ -7,7 +7,7 @@ using System.Net.Mail;
 using SocialNetwork.Auth.Entities.Constants;
 using SocialNetwork.Auth.Entities;
 using System.Text.Json;
-using SocialNetwork.Auth.Contracts.Events;
+using SocialNetwork.Auth.Contracts.Events.Lifecycle;
 using SocialNetwork.Auth.Entities.Exceptions;
 
 namespace SocialNetwork.Auth.Services

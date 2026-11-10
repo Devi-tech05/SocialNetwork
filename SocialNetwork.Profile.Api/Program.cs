@@ -1,13 +1,13 @@
-using SocialNetwork.Profile.Repositories;
-using SocialNetwork.Profile.Services;
+using SocialNetwork.Profile.Infrastructure;
+using SocialNetwork.Profile.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddProfileServices();
-builder.Services.AddProfilePersistence(
+builder.Services.AddProfileApplication();
+builder.Services.AddProfileInfrastructure(
     builder.Configuration.GetConnectionString("ProfileDb")
         ?? throw new InvalidOperationException("Connection string 'ProfileDb' is not configured."));
 

@@ -1,4 +1,7 @@
-namespace SocialNetwork.Profile.Entities;
+using SocialNetwork.Profile.Domain.Common;
+using SocialNetwork.Profile.Domain.ValueObjects;
+
+namespace SocialNetwork.Profile.Domain.Entities;
 
 public class UserProfile : AuditColumns
 {
