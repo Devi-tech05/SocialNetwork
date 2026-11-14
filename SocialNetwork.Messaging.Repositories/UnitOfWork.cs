@@ -20,6 +20,8 @@ public class UnitOfWork : IUnitOfWork
     private readonly Lazy<IConversationRepository> _conversations;
     private readonly Lazy<IMessageRepository> _messages;
     private readonly Lazy<IFriendPairRepository> _friendPairs;
+    private readonly Lazy<IUserStatusRepository> _userStatuses;
+    private readonly Lazy<IOutboxMessageRepository> _outboxMessages;
 
     public UnitOfWork(MessagingDbContext context)
     {
@@ -28,6 +30,8 @@ public class UnitOfWork : IUnitOfWork
         _conversations = new Lazy<IConversationRepository>(() => new ConversationRepository(context));
         _messages = new Lazy<IMessageRepository>(() => new MessageRepository(context));
         _friendPairs = new Lazy<IFriendPairRepository>(() => new FriendPairRepository(context));
+        _userStatuses = new Lazy<IUserStatusRepository>(() => new UserStatusRepository(context));
+        _outboxMessages = new Lazy<IOutboxMessageRepository>(() => new OutboxMessageRepository(context));
     }
 
     public IConversationRepository Conversations => _conversations.Value;
@@ -35,6 +39,10 @@ public class UnitOfWork : IUnitOfWork
     public IMessageRepository Messages => _messages.Value;
 
     public IFriendPairRepository FriendPairs => _friendPairs.Value;
+
+    public IUserStatusRepository UserStatuses => _userStatuses.Value;
+
+    public IOutboxMessageRepository OutboxMessages => _outboxMessages.Value;
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

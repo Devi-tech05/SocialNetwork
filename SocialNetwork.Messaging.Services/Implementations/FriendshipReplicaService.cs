@@ -14,46 +14,60 @@ internal sealed class FriendshipReplicaService : IFriendshipReplicaUpdater
         _uow = uow;
     }
 
-    public async Task ApplyFriendshipAcceptedAsync(Guid firstUserId, Guid secondUserId, CancellationToken ct)
+    public Task<ReplicaUpdateResult> ApplyFriendshipAcceptedAsync(
+        Guid firstUserId, Guid secondUserId, long version, CancellationToken ct)
     {
-        var pair = UserPair.Create(firstUserId, secondUserId);
+        return ApplyAsync(firstUserId, secondUserId, isFriend: true, version, ct);
+    }
 
-        if (await _uow.FriendPairs.ExistsAsync(pair, ct))
+    public Task<ReplicaUpdateResult> ApplyFriendshipEndedAsync(
+        Guid firstUserId, Guid secondUserId, long version, CancellationToken ct)
+    {
+        return ApplyAsync(firstUserId, secondUserId, isFriend: false, version, ct);
+    }
+
+    private async Task<ReplicaUpdateResult> ApplyAsync(
+        Guid firstUserId, Guid secondUserId, bool isFriend, long version, CancellationToken ct)
+    {
+        if (firstUserId == Guid.Empty || secondUserId == Guid.Empty)
         {
-            return;
+            throw new ArgumentException("A friendship needs two non-empty user ids.");
         }
 
-        _uow.FriendPairs.Add(new FriendPairReplica { UserLowId = pair.LowId, UserHighId = pair.HighId });
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(version);
+
+        var pair = UserPair.Create(firstUserId, secondUserId);
+
+        if (await _uow.FriendPairs.TryAdvanceAsync(pair, isFriend, version, ct))
+        {
+            return ReplicaUpdateResult.Applied;
+        }
+
+        if (await _uow.FriendPairs.HasStateAsync(pair, ct))
+        {
+            return ReplicaUpdateResult.IgnoredAsStale;
+        }
+
+        _uow.FriendPairs.Add(new FriendPairReplica
+        {
+            UserLowId = pair.LowId,
+            UserHighId = pair.HighId,
+            IsFriend = isFriend,
+            Version = version
+        });
 
         try
         {
             await _uow.SaveChangesAsync(ct);
+            return ReplicaUpdateResult.Applied;
         }
         catch (DuplicateKeyException)
         {
             _uow.DiscardPendingChanges();
-        }
-    }
 
-    public async Task ApplyFriendshipEndedAsync(Guid firstUserId, Guid secondUserId, CancellationToken ct)
-    {
-        var pair = UserPair.Create(firstUserId, secondUserId);
-        var existing = await _uow.FriendPairs.GetAsync(pair, ct);
-
-        if (existing is null)
-        {
-            return;
-        }
-
-        _uow.FriendPairs.Remove(existing);
-
-        try
-        {
-            await _uow.SaveChangesAsync(ct);
-        }
-        catch (ConcurrencyConflictException)
-        {
-            _uow.DiscardPendingChanges();
+            return await _uow.FriendPairs.TryAdvanceAsync(pair, isFriend, version, ct)
+                ? ReplicaUpdateResult.Applied
+                : ReplicaUpdateResult.IgnoredAsStale;
         }
     }
 }

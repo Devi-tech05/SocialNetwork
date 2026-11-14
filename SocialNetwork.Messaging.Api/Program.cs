@@ -2,10 +2,9 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using SocialNetwork.Messaging.Api;
 using SocialNetwork.Messaging.Api.Authentication;
-using SocialNetwork.Messaging.Api.Integration;
+using SocialNetwork.Messaging.Api.Integration.RabbitMq;
 using SocialNetwork.Messaging.Repositories;
 using SocialNetwork.Messaging.Services;
-using SocialNetwork.Messaging.Services.Abstractions.Integration;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,9 +15,7 @@ builder.Services.AddMessagingPersistence(
     builder.Configuration.GetConnectionString("MessagingDb")
         ?? throw new InvalidOperationException("Connection string 'MessagingDb' is not configured."));
 
-builder.Services.AddSingleton<IAccessTokenValidator, UnavailableAccessTokenValidator>();
-builder.Services.AddSingleton<IUserStatusProvider, UnavailableUserStatusProvider>();
-builder.Services.AddSingleton<IAdminAuditSink, UnavailableAdminAuditSink>();
+builder.Services.AddMessagingRabbitMq(builder.Configuration);
 
 builder.Services
     .AddAuthentication(IdentityBearerAuthenticationHandler.SchemeName)

@@ -60,6 +60,12 @@ namespace SocialNetwork.Messaging.Repositories.Migrations
                     b.Property<Guid>("UserHighId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsFriend")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
                     b.HasKey("UserLowId", "UserHighId");
 
                     b.HasIndex("UserHighId")
@@ -68,6 +74,8 @@ namespace SocialNetwork.Messaging.Repositories.Migrations
                     b.ToTable("FriendPairReplica", null, t =>
                         {
                             t.HasCheckConstraint("CK_FriendPairReplica_Order", "[UserLowId] < [UserHighId]");
+
+                            t.HasCheckConstraint("CK_FriendPairReplica_Version", "[Version] >= 0");
                         });
                 });
 
@@ -106,6 +114,65 @@ namespace SocialNetwork.Messaging.Repositories.Migrations
                         {
                             t.HasCheckConstraint("CK_Message_TextNotEmpty", "LEN([Text]) > 0");
                         });
+                });
+
+            modelBuilder.Entity("SocialNetwork.Messaging.Entities.OutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OccurredAt")
+                        .HasDatabaseName("IX_OutboxMessage_Pending")
+                        .HasFilter("[ProcessedAt] IS NULL");
+
+                    b.ToTable("OutboxMessage", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_OutboxMessage_Attempts", "[Attempts] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("SocialNetwork.Messaging.Entities.UserStatusReplica", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("StatusChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserStatusReplica", (string)null);
                 });
 
             modelBuilder.Entity("SocialNetwork.Messaging.Entities.Message", b =>

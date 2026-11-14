@@ -8,6 +8,10 @@ public interface IUnitOfWork
 
     IFriendPairRepository FriendPairs { get; }
 
+    IUserStatusRepository UserStatuses { get; }
+
+    IOutboxMessageRepository OutboxMessages { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
     Task BeginTransactionAsync(CancellationToken cancellationToken = default);

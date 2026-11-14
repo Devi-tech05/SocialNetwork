@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using SocialNetwork.Messaging.Services.Exceptions;
 
@@ -15,6 +16,10 @@ public sealed class IdentityBearerAuthenticationHandler : AuthenticationHandler<
     public const string MustChangePasswordClaim = "must_change_password";
 
     private const string BearerPrefix = "Bearer ";
+
+    private const string ValidationUnavailableItem = "SocialNetwork.Messaging.SessionValidationUnavailable";
+
+    private const string RetryAfterSeconds = "5";
 
     private readonly IAccessTokenValidator _validator;
 
@@ -48,10 +53,11 @@ public sealed class IdentityBearerAuthenticationHandler : AuthenticationHandler<
         {
             user = await _validator.ValidateAsync(token, Context.RequestAborted);
         }
-        catch (DependencyUnavailableException)
+        catch (DependencyUnavailableException ex)
         {
-            Logger.LogWarning("The Auth service could not validate an access token; the request is rejected.");
-            return AuthenticateResult.Fail("The session could not be validated.");
+            Logger.LogWarning("The session could not be validated: {Reason}", ex.Message);
+            Context.Items[ValidationUnavailableItem] = true;
+            return AuthenticateResult.Fail("The session could not be validated because the Auth service is unavailable.");
         }
 
         if (user is null)
@@ -73,5 +79,29 @@ public sealed class IdentityBearerAuthenticationHandler : AuthenticationHandler<
 
         var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, SchemeName));
         return AuthenticateResult.Success(new AuthenticationTicket(principal, SchemeName));
+    }
+
+    protected override async Task HandleChallengeAsync(AuthenticationProperties properties)
+    {
+        if (!Context.Items.ContainsKey(ValidationUnavailableItem))
+        {
+            await base.HandleChallengeAsync(properties);
+            return;
+        }
+
+        Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        Response.Headers.RetryAfter = RetryAfterSeconds;
+
+        var problemDetails = Context.RequestServices.GetRequiredService<IProblemDetailsService>();
+        await problemDetails.TryWriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = Context,
+            ProblemDetails = new ProblemDetails
+            {
+                Status = StatusCodes.Status503ServiceUnavailable,
+                Title = "Service unavailable",
+                Detail = "The session could not be validated right now. Try again shortly."
+            }
+        });
     }
 }

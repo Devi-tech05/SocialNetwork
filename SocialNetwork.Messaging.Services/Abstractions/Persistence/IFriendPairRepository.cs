@@ -6,9 +6,9 @@ public interface IFriendPairRepository
 {
     Task<bool> ExistsAsync(UserPair pair, CancellationToken cancellationToken = default);
 
-    Task<FriendPairReplica?> GetAsync(UserPair pair, CancellationToken cancellationToken = default);
+    Task<bool> HasStateAsync(UserPair pair, CancellationToken cancellationToken = default);
+
+    Task<bool> TryAdvanceAsync(UserPair pair, bool isFriend, long version, CancellationToken cancellationToken = default);
 
     void Add(FriendPairReplica pair);
-
-    void Remove(FriendPairReplica pair);
 }

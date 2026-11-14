@@ -20,25 +20,37 @@ public class FriendPairRepository : IFriendPairRepository
         var highId = pair.HighId;
 
         return _context.FriendPairReplicas.AnyAsync(
-            f => f.UserLowId == lowId && f.UserHighId == highId, cancellationToken);
+            f => f.UserLowId == lowId && f.UserHighId == highId && f.IsFriend, cancellationToken);
     }
 
-    public Task<FriendPairReplica?> GetAsync(UserPair pair, CancellationToken cancellationToken = default)
+    public Task<bool> HasStateAsync(UserPair pair, CancellationToken cancellationToken = default)
     {
         var lowId = pair.LowId;
         var highId = pair.HighId;
 
-        return _context.FriendPairReplicas.FirstOrDefaultAsync(
+        return _context.FriendPairReplicas.AnyAsync(
             f => f.UserLowId == lowId && f.UserHighId == highId, cancellationToken);
+    }
+
+    public async Task<bool> TryAdvanceAsync(
+        UserPair pair, bool isFriend, long version, CancellationToken cancellationToken = default)
+    {
+        var lowId = pair.LowId;
+        var highId = pair.HighId;
+
+        var updated = await _context.FriendPairReplicas
+            .Where(f => f.UserLowId == lowId && f.UserHighId == highId && f.Version < version)
+            .ExecuteUpdateAsync(
+                setters => setters
+                    .SetProperty(f => f.IsFriend, isFriend)
+                    .SetProperty(f => f.Version, version),
+                cancellationToken);
+
+        return updated > 0;
     }
 
     public void Add(FriendPairReplica pair)
     {
         _context.FriendPairReplicas.Add(pair);
-    }
-
-    public void Remove(FriendPairReplica pair)
-    {
-        _context.FriendPairReplicas.Remove(pair);
     }
 }

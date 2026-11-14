@@ -11,6 +11,7 @@ public class FriendPairReplicaConfiguration : IEntityTypeConfiguration<FriendPai
         builder.ToTable("FriendPairReplica", table =>
         {
             table.HasCheckConstraint("CK_FriendPairReplica_Order", "[UserLowId] < [UserHighId]");
+            table.HasCheckConstraint("CK_FriendPairReplica_Version", "[Version] >= 0");
         });
 
         builder.HasKey(f => new { f.UserLowId, f.UserHighId });

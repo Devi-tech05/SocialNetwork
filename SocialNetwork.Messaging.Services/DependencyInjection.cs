@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using SocialNetwork.Messaging.Services.Abstractions.Integration;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 using SocialNetwork.Messaging.Services.Implementations;
 
@@ -14,6 +15,9 @@ public static class DependencyInjection
         services.AddScoped<IConversationService, ConversationService>();
         services.AddScoped<IMessageService, MessageService>();
         services.AddScoped<IFriendshipReplicaUpdater, FriendshipReplicaService>();
+        services.AddScoped<IUserStatusReplicaUpdater, UserStatusReplicaService>();
+        services.AddScoped<IUserStatusProvider, LocalUserStatusProvider>();
+        services.AddScoped<IAdminAuditSink, OutboxAdminAuditSink>();
 
         return services;
     }

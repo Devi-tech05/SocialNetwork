@@ -15,6 +15,10 @@ public class MessagingDbContext : DbContext
 
     public DbSet<FriendPairReplica> FriendPairReplicas => Set<FriendPairReplica>();
 
+    public DbSet<UserStatusReplica> UserStatusReplicas => Set<UserStatusReplica>();
+
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MessagingDbContext).Assembly);
