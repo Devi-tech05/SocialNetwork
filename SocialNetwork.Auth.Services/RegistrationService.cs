@@ -30,7 +30,7 @@ namespace SocialNetwork.Auth.Services
             _timeProvider = timeProvider;
         }
 
-        public async Task<RegisterResponse> RegistAsync(RegisterRequest request, CancellationToken ct)
+        public async Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken ct)
         {
             var email = request.Email?.Trim() ?? string.Empty;
             var firstName = request.FirstName?.Trim() ?? string.Empty;

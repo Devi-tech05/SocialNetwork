@@ -6,7 +6,7 @@ namespace SocialNetwork.Auth.Services.Interfaces
 {
     public interface  IRegistrationService
     {
-        public Task<RegisterResponse> RegistAsync(RegisterRequest request, CancellationToken ct);
+        public Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken ct);
 
     }
 }
