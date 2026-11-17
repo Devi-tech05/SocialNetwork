@@ -12,10 +12,9 @@ internal sealed class ConversationService : MessagingServiceBase, IConversationS
 {
     public ConversationService(
         IUnitOfWork uow,
-        IUserStatusProvider userStatus,
         IAdminAuditSink auditSink,
         TimeProvider timeProvider)
-        : base(uow, userStatus, auditSink, timeProvider)
+        : base(uow, auditSink, timeProvider)
     {
     }
 
@@ -39,7 +38,7 @@ internal sealed class ConversationService : MessagingServiceBase, IConversationS
 
         await RequireActiveUserAsync(otherUserId, "Private chats can only be started with an active user.", ct);
 
-        if (!await Uow.FriendPairs.ExistsAsync(pair, ct))
+        if (!await Uow.FriendPairs.AreFriendsAsync(pair, ct))
         {
             throw new ForbiddenException("Private chats can only be started between friends.");
         }
@@ -74,7 +73,9 @@ internal sealed class ConversationService : MessagingServiceBase, IConversationS
     {
         var conversation = await LoadConversationAsync(conversationId, ct);
 
-        if (RequireReadAccess(conversation, caller))
+        var isModeratorView = RequireReadAccess(conversation, caller);
+
+        if (isModeratorView)
         {
             await AuditModeratorViewAsync(caller, conversation, ct);
         }

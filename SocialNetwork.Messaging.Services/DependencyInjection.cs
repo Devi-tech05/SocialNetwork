@@ -14,9 +14,8 @@ public static class DependencyInjection
 
         services.AddScoped<IConversationService, ConversationService>();
         services.AddScoped<IMessageService, MessageService>();
-        services.AddScoped<IFriendshipReplicaUpdater, FriendshipReplicaService>();
-        services.AddScoped<IUserStatusReplicaUpdater, UserStatusReplicaService>();
-        services.AddScoped<IUserStatusProvider, LocalUserStatusProvider>();
+        services.AddScoped<IFriendshipStateUpdater, FriendshipStateService>();
+        services.AddScoped<IUserStatusUpdater, UserStatusService>();
         services.AddScoped<IAdminAuditSink, OutboxAdminAuditSink>();
 
         return services;

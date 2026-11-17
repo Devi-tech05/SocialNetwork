@@ -4,9 +4,9 @@ using SocialNetwork.Messaging.Entities;
 
 namespace SocialNetwork.Messaging.Repositories.Data.Configurations;
 
-public class FriendPairReplicaConfiguration : IEntityTypeConfiguration<FriendPairReplica>
+public class FriendshipStateConfiguration : IEntityTypeConfiguration<FriendshipState>
 {
-    public void Configure(EntityTypeBuilder<FriendPairReplica> builder)
+    public void Configure(EntityTypeBuilder<FriendshipState> builder)
     {
         builder.ToTable("FriendPairReplica", table =>
         {

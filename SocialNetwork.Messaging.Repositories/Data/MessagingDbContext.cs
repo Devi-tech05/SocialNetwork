@@ -13,9 +13,9 @@ public class MessagingDbContext : DbContext
 
     public DbSet<Message> Messages => Set<Message>();
 
-    public DbSet<FriendPairReplica> FriendPairReplicas => Set<FriendPairReplica>();
+    public DbSet<FriendshipState> FriendshipStates => Set<FriendshipState>();
 
-    public DbSet<UserStatusReplica> UserStatusReplicas => Set<UserStatusReplica>();
+    public DbSet<UserStatus> UserStatuses => Set<UserStatus>();
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 

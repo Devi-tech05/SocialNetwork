@@ -1,6 +1,6 @@
 namespace SocialNetwork.Messaging.Entities;
 
-public class FriendPairReplica
+public class FriendshipState
 {
     public Guid UserLowId { get; set; }
 

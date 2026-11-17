@@ -5,12 +5,12 @@ namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
 
 public sealed class FriendshipEventHandler : IIntegrationMessageHandler
 {
-    private readonly IFriendshipReplicaUpdater _replica;
+    private readonly IFriendshipStateUpdater _updater;
     private readonly ILogger<FriendshipEventHandler> _logger;
 
-    public FriendshipEventHandler(IFriendshipReplicaUpdater replica, ILogger<FriendshipEventHandler> logger)
+    public FriendshipEventHandler(IFriendshipStateUpdater updater, ILogger<FriendshipEventHandler> logger)
     {
-        _replica = replica;
+        _updater = updater;
         _logger = logger;
     }
 
@@ -27,8 +27,8 @@ public sealed class FriendshipEventHandler : IIntegrationMessageHandler
         EnsureValid(change);
 
         var result = isFriend
-            ? await _replica.ApplyFriendshipAcceptedAsync(change.UserAId, change.UserBId, change.Version, cancellationToken)
-            : await _replica.ApplyFriendshipEndedAsync(change.UserAId, change.UserBId, change.Version, cancellationToken);
+            ? await _updater.ApplyFriendshipAcceptedAsync(change.UserAId, change.UserBId, change.Version, cancellationToken)
+            : await _updater.ApplyFriendshipEndedAsync(change.UserAId, change.UserBId, change.Version, cancellationToken);
 
         _logger.LogInformation("Friendship event {RoutingKey} version {Version}: {Result}.",
             message.RoutingKey, change.Version, result);

@@ -14,12 +14,12 @@ public class FriendPairRepository : IFriendPairRepository
         _context = context;
     }
 
-    public Task<bool> ExistsAsync(UserPair pair, CancellationToken cancellationToken = default)
+    public Task<bool> AreFriendsAsync(UserPair pair, CancellationToken cancellationToken = default)
     {
         var lowId = pair.LowId;
         var highId = pair.HighId;
 
-        return _context.FriendPairReplicas.AnyAsync(
+        return _context.FriendshipStates.AnyAsync(
             f => f.UserLowId == lowId && f.UserHighId == highId && f.IsFriend, cancellationToken);
     }
 
@@ -28,7 +28,7 @@ public class FriendPairRepository : IFriendPairRepository
         var lowId = pair.LowId;
         var highId = pair.HighId;
 
-        return _context.FriendPairReplicas.AnyAsync(
+        return _context.FriendshipStates.AnyAsync(
             f => f.UserLowId == lowId && f.UserHighId == highId, cancellationToken);
     }
 
@@ -38,7 +38,7 @@ public class FriendPairRepository : IFriendPairRepository
         var lowId = pair.LowId;
         var highId = pair.HighId;
 
-        var updated = await _context.FriendPairReplicas
+        var updated = await _context.FriendshipStates
             .Where(f => f.UserLowId == lowId && f.UserHighId == highId && f.Version < version)
             .ExecuteUpdateAsync(
                 setters => setters
@@ -49,8 +49,8 @@ public class FriendPairRepository : IFriendPairRepository
         return updated > 0;
     }
 
-    public void Add(FriendPairReplica pair)
+    public void Add(FriendshipState pair)
     {
-        _context.FriendPairReplicas.Add(pair);
+        _context.FriendshipStates.Add(pair);
     }
 }

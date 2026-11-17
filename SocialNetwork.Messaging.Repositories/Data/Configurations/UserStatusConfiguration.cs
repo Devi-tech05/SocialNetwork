@@ -4,9 +4,9 @@ using SocialNetwork.Messaging.Entities;
 
 namespace SocialNetwork.Messaging.Repositories.Data.Configurations;
 
-public class UserStatusReplicaConfiguration : IEntityTypeConfiguration<UserStatusReplica>
+public class UserStatusConfiguration : IEntityTypeConfiguration<UserStatus>
 {
-    public void Configure(EntityTypeBuilder<UserStatusReplica> builder)
+    public void Configure(EntityTypeBuilder<UserStatus> builder)
     {
         builder.ToTable("UserStatusReplica");
 

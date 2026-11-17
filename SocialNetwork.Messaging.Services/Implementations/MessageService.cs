@@ -14,10 +14,9 @@ internal sealed class MessageService : MessagingServiceBase, IMessageService
 
     public MessageService(
         IUnitOfWork uow,
-        IUserStatusProvider userStatus,
         IAdminAuditSink auditSink,
         TimeProvider timeProvider)
-        : base(uow, userStatus, auditSink, timeProvider)
+        : base(uow, auditSink, timeProvider)
     {
     }
 
@@ -71,7 +70,7 @@ internal sealed class MessageService : MessagingServiceBase, IMessageService
 
         await RequireActiveUserAsync(otherUserId, "Messages cannot be sent to a deactivated account.", ct);
 
-        if (!await Uow.FriendPairs.ExistsAsync(UserPair.Create(caller.UserId, otherUserId), ct))
+        if (!await Uow.FriendPairs.AreFriendsAsync(UserPair.Create(caller.UserId, otherUserId), ct))
         {
             throw new ForbiddenException(
                 "You are no longer friends. The history stays readable, but new messages cannot be sent.");

@@ -12,19 +12,15 @@ internal abstract class MessagingServiceBase
 
     protected MessagingServiceBase(
         IUnitOfWork uow,
-        IUserStatusProvider userStatus,
         IAdminAuditSink auditSink,
         TimeProvider timeProvider)
     {
         Uow = uow;
-        UserStatus = userStatus;
         AuditSink = auditSink;
         TimeProvider = timeProvider;
     }
 
     protected IUnitOfWork Uow { get; }
-
-    protected IUserStatusProvider UserStatus { get; }
 
     protected IAdminAuditSink AuditSink { get; }
 
@@ -38,6 +34,8 @@ internal abstract class MessagingServiceBase
             ?? throw new NotFoundException("Conversation not found.");
     }
 
+    // Throws when the caller may not read the conversation. Returns true when access is granted only because the
+    // caller is a SuperAdmin outside the conversation: that moderator view must be audited.
     protected static bool RequireReadAccess(Conversation conversation, Caller caller)
     {
         if (conversation.IsParticipant(caller.UserId))
@@ -62,7 +60,7 @@ internal abstract class MessagingServiceBase
 
     protected async Task RequireActiveUserAsync(Guid userId, string message, CancellationToken ct)
     {
-        var activeIds = await UserStatus.GetActiveUserIdsAsync([userId], ct);
+        var activeIds = await Uow.UserStatuses.GetActiveUserIdsAsync([userId], ct);
 
         if (!activeIds.Contains(userId))
         {

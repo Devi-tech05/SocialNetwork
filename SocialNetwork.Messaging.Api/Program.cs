@@ -18,14 +18,14 @@ builder.Services.AddMessagingPersistence(
 builder.Services.AddMessagingRabbitMq(builder.Configuration);
 
 builder.Services
-    .AddAuthentication(IdentityBearerAuthenticationHandler.SchemeName)
-    .AddScheme<AuthenticationSchemeOptions, IdentityBearerAuthenticationHandler>(
-        IdentityBearerAuthenticationHandler.SchemeName, configureOptions: null);
+    .AddAuthentication(SessionTokenAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, SessionTokenAuthenticationHandler>(
+        SessionTokenAuthenticationHandler.SchemeName, configureOptions: null);
 
-var sessionPolicy = new AuthorizationPolicyBuilder(IdentityBearerAuthenticationHandler.SchemeName)
+var sessionPolicy = new AuthorizationPolicyBuilder(SessionTokenAuthenticationHandler.SchemeName)
     .RequireAuthenticatedUser()
     .RequireAssertion(context =>
-        !context.User.HasClaim(IdentityBearerAuthenticationHandler.MustChangePasswordClaim, "true"))
+        !context.User.HasClaim(SessionTokenAuthenticationHandler.MustChangePasswordClaim, "true"))
     .Build();
 
 builder.Services.AddAuthorization(options =>
@@ -55,5 +55,3 @@ if (app.Environment.IsDevelopment())
 app.MapControllers();
 
 app.Run();
-
-public partial class Program;

@@ -45,7 +45,7 @@ public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsync
                     throw new DependencyUnavailableException("The Auth service confirmed a session without a user id.");
                 }
 
-                var isSuperAdmin = reply.Roles?.Contains(IdentityBearerAuthenticationHandler.SuperAdminRole, StringComparer.Ordinal) == true;
+                var isSuperAdmin = reply.Roles?.Contains(SessionTokenAuthenticationHandler.SuperAdminRole, StringComparer.Ordinal) == true;
                 return new AuthenticatedUser(userId, isSuperAdmin, reply.Status == SessionValidationStatus.MustChangePassword);
 
             case SessionValidationStatus.Invalid:

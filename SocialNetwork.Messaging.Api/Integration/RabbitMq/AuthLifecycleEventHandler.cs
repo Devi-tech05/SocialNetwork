@@ -5,12 +5,12 @@ namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
 
 public sealed class AuthLifecycleEventHandler : IIntegrationMessageHandler
 {
-    private readonly IUserStatusReplicaUpdater _replica;
+    private readonly IUserStatusUpdater _updater;
     private readonly ILogger<AuthLifecycleEventHandler> _logger;
 
-    public AuthLifecycleEventHandler(IUserStatusReplicaUpdater replica, ILogger<AuthLifecycleEventHandler> logger)
+    public AuthLifecycleEventHandler(IUserStatusUpdater updater, ILogger<AuthLifecycleEventHandler> logger)
     {
-        _replica = replica;
+        _updater = updater;
         _logger = logger;
     }
 
@@ -34,7 +34,7 @@ public sealed class AuthLifecycleEventHandler : IIntegrationMessageHandler
             throw new InvalidMessageException("A user status event needs the time the change happened.");
         }
 
-        var result = await _replica.ApplyUserStatusAsync(userId, isActive, changedAt, cancellationToken);
+        var result = await _updater.ApplyUserStatusAsync(userId, isActive, changedAt, cancellationToken);
 
         _logger.LogInformation("User status event {RoutingKey}: {Result}.", message.RoutingKey, result);
     }

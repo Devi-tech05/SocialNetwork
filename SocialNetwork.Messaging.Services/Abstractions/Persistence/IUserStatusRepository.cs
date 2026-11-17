@@ -10,5 +10,5 @@ public interface IUserStatusRepository
 
     Task<bool> TryAdvanceAsync(Guid userId, bool isActive, DateTime statusChangedAt, CancellationToken cancellationToken = default);
 
-    void Add(UserStatusReplica status);
+    void Add(UserStatus status);
 }

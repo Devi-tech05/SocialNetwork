@@ -7,9 +7,9 @@ using SocialNetwork.Messaging.Services.Exceptions;
 
 namespace SocialNetwork.Messaging.Api.Authentication;
 
-public sealed class IdentityBearerAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
+public sealed class SessionTokenAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
-    public const string SchemeName = "IdentityBearer";
+    public const string SchemeName = "SessionToken";
 
     public const string SuperAdminRole = "SuperAdmin";
 
@@ -23,7 +23,7 @@ public sealed class IdentityBearerAuthenticationHandler : AuthenticationHandler<
 
     private readonly IAccessTokenValidator _validator;
 
-    public IdentityBearerAuthenticationHandler(
+    public SessionTokenAuthenticationHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,
         ILoggerFactory logger,
         UrlEncoder encoder,

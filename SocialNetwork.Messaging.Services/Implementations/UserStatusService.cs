@@ -5,16 +5,16 @@ using SocialNetwork.Messaging.Services.Exceptions;
 
 namespace SocialNetwork.Messaging.Services.Implementations;
 
-internal sealed class UserStatusReplicaService : IUserStatusReplicaUpdater
+internal sealed class UserStatusService : IUserStatusUpdater
 {
     private readonly IUnitOfWork _uow;
 
-    public UserStatusReplicaService(IUnitOfWork uow)
+    public UserStatusService(IUnitOfWork uow)
     {
         _uow = uow;
     }
 
-    public async Task<ReplicaUpdateResult> ApplyUserStatusAsync(
+    public async Task<StateUpdateResult> ApplyUserStatusAsync(
         Guid userId, bool isActive, DateTime statusChangedAt, CancellationToken ct)
     {
         if (userId == Guid.Empty)
@@ -31,15 +31,15 @@ internal sealed class UserStatusReplicaService : IUserStatusReplicaUpdater
 
         if (await _uow.UserStatuses.TryAdvanceAsync(userId, isActive, changedAt, ct))
         {
-            return ReplicaUpdateResult.Applied;
+            return StateUpdateResult.Applied;
         }
 
         if (await _uow.UserStatuses.HasStatusAsync(userId, ct))
         {
-            return ReplicaUpdateResult.IgnoredAsStale;
+            return StateUpdateResult.IgnoredAsStale;
         }
 
-        _uow.UserStatuses.Add(new UserStatusReplica
+        _uow.UserStatuses.Add(new UserStatus
         {
             UserId = userId,
             IsActive = isActive,
@@ -49,15 +49,15 @@ internal sealed class UserStatusReplicaService : IUserStatusReplicaUpdater
         try
         {
             await _uow.SaveChangesAsync(ct);
-            return ReplicaUpdateResult.Applied;
+            return StateUpdateResult.Applied;
         }
         catch (DuplicateKeyException)
         {
             _uow.DiscardPendingChanges();
 
             return await _uow.UserStatuses.TryAdvanceAsync(userId, isActive, changedAt, ct)
-                ? ReplicaUpdateResult.Applied
-                : ReplicaUpdateResult.IgnoredAsStale;
+                ? StateUpdateResult.Applied
+                : StateUpdateResult.IgnoredAsStale;
         }
     }
 }

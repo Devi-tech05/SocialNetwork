@@ -14,6 +14,6 @@ public static class ClaimsPrincipalExtensions
             throw new InvalidOperationException("The authenticated user has no valid user id.");
         }
 
-        return new Caller(userId, principal.IsInRole(IdentityBearerAuthenticationHandler.SuperAdminRole));
+        return new Caller(userId, principal.IsInRole(SessionTokenAuthenticationHandler.SuperAdminRole));
     }
 }

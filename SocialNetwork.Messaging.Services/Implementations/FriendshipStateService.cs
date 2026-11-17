@@ -5,28 +5,28 @@ using SocialNetwork.Messaging.Services.Exceptions;
 
 namespace SocialNetwork.Messaging.Services.Implementations;
 
-internal sealed class FriendshipReplicaService : IFriendshipReplicaUpdater
+internal sealed class FriendshipStateService : IFriendshipStateUpdater
 {
     private readonly IUnitOfWork _uow;
 
-    public FriendshipReplicaService(IUnitOfWork uow)
+    public FriendshipStateService(IUnitOfWork uow)
     {
         _uow = uow;
     }
 
-    public Task<ReplicaUpdateResult> ApplyFriendshipAcceptedAsync(
+    public Task<StateUpdateResult> ApplyFriendshipAcceptedAsync(
         Guid firstUserId, Guid secondUserId, long version, CancellationToken ct)
     {
         return ApplyAsync(firstUserId, secondUserId, isFriend: true, version, ct);
     }
 
-    public Task<ReplicaUpdateResult> ApplyFriendshipEndedAsync(
+    public Task<StateUpdateResult> ApplyFriendshipEndedAsync(
         Guid firstUserId, Guid secondUserId, long version, CancellationToken ct)
     {
         return ApplyAsync(firstUserId, secondUserId, isFriend: false, version, ct);
     }
 
-    private async Task<ReplicaUpdateResult> ApplyAsync(
+    private async Task<StateUpdateResult> ApplyAsync(
         Guid firstUserId, Guid secondUserId, bool isFriend, long version, CancellationToken ct)
     {
         if (firstUserId == Guid.Empty || secondUserId == Guid.Empty)
@@ -40,15 +40,15 @@ internal sealed class FriendshipReplicaService : IFriendshipReplicaUpdater
 
         if (await _uow.FriendPairs.TryAdvanceAsync(pair, isFriend, version, ct))
         {
-            return ReplicaUpdateResult.Applied;
+            return StateUpdateResult.Applied;
         }
 
         if (await _uow.FriendPairs.HasStateAsync(pair, ct))
         {
-            return ReplicaUpdateResult.IgnoredAsStale;
+            return StateUpdateResult.IgnoredAsStale;
         }
 
-        _uow.FriendPairs.Add(new FriendPairReplica
+        _uow.FriendPairs.Add(new FriendshipState
         {
             UserLowId = pair.LowId,
             UserHighId = pair.HighId,
@@ -59,15 +59,15 @@ internal sealed class FriendshipReplicaService : IFriendshipReplicaUpdater
         try
         {
             await _uow.SaveChangesAsync(ct);
-            return ReplicaUpdateResult.Applied;
+            return StateUpdateResult.Applied;
         }
         catch (DuplicateKeyException)
         {
             _uow.DiscardPendingChanges();
 
             return await _uow.FriendPairs.TryAdvanceAsync(pair, isFriend, version, ct)
-                ? ReplicaUpdateResult.Applied
-                : ReplicaUpdateResult.IgnoredAsStale;
+                ? StateUpdateResult.Applied
+                : StateUpdateResult.IgnoredAsStale;
         }
     }
 }

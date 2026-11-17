@@ -19,7 +19,7 @@ public class UserStatusRepository : IUserStatusRepository
     {
         var ids = userIds.Distinct().ToList();
 
-        var activeIds = await _context.UserStatusReplicas
+        var activeIds = await _context.UserStatuses
             .AsNoTracking()
             .Where(u => ids.Contains(u.UserId) && u.IsActive)
             .Select(u => u.UserId)
@@ -30,13 +30,13 @@ public class UserStatusRepository : IUserStatusRepository
 
     public Task<bool> HasStatusAsync(Guid userId, CancellationToken cancellationToken = default)
     {
-        return _context.UserStatusReplicas.AnyAsync(u => u.UserId == userId, cancellationToken);
+        return _context.UserStatuses.AnyAsync(u => u.UserId == userId, cancellationToken);
     }
 
     public async Task<bool> TryAdvanceAsync(
         Guid userId, bool isActive, DateTime statusChangedAt, CancellationToken cancellationToken = default)
     {
-        var updated = await _context.UserStatusReplicas
+        var updated = await _context.UserStatuses
             .Where(u => u.UserId == userId && u.StatusChangedAt < statusChangedAt)
             .ExecuteUpdateAsync(
                 setters => setters
@@ -47,8 +47,8 @@ public class UserStatusRepository : IUserStatusRepository
         return updated > 0;
     }
 
-    public void Add(UserStatusReplica status)
+    public void Add(UserStatus status)
     {
-        _context.UserStatusReplicas.Add(status);
+        _context.UserStatuses.Add(status);
     }
 }

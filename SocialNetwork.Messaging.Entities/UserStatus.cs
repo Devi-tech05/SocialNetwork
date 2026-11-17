@@ -1,6 +1,6 @@
 namespace SocialNetwork.Messaging.Entities;
 
-public class UserStatusReplica
+public class UserStatus
 {
     public Guid UserId { get; set; }
 

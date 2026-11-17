@@ -1,6 +1,6 @@
 namespace SocialNetwork.Messaging.Services.Abstractions.Services;
 
-public enum ReplicaUpdateResult
+public enum StateUpdateResult
 {
     Applied,
     IgnoredAsStale
