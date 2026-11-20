@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+namespace SocialNetwork.Auth.Contracts.Requests;
 
-namespace SocialNetwork.Auth.Contracts.Requests
+public sealed record RegisterRequest
 {
-    public sealed record RegisterRequest
-    {
-        public string Email;
-        public string FirstName;
-        public string LastName;
-        public string Password;
-        public string ConfirmPassword;
-
-    }
+    public string? Email { get; init; }
+    public string? FirstName { get; init; }
+    public string? LastName { get; init; }
+    public string? Password { get; init; }
+    public string? ConfirmPassword { get; init; }
 }

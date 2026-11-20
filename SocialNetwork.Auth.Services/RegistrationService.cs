@@ -7,6 +7,7 @@ using System.Net.Mail;
 using SocialNetwork.Auth.Entities.Constants;
 using SocialNetwork.Auth.Entities;
 using System.Text.Json;
+using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Contracts.Events.Lifecycle;
 using SocialNetwork.Auth.Entities.Exceptions;
 
@@ -69,7 +70,7 @@ namespace SocialNetwork.Auth.Services
             
             await _uow.OutboxMessages.AddAsync(new OutboxMessage
             {
-                Type = OutboxMessageTypes.UserRegistered,
+                Type = AuthEvents.UserRegistered,
                 UserId = user.Id,
                 Payload = JsonSerializer.Serialize(new UserRegisteredEvent(user.Id, firstName, lastName, timeNow)),
                 OccurredAt = timeNow

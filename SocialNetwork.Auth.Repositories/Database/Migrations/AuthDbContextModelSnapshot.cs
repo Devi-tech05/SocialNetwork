@@ -88,6 +88,24 @@ namespace SocialNetwork.Auth.Repositories.Database.Migrations
                         .IsUnique();
 
                     b.ToTable("Roles", "auth");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("6f1c8a52-3b7e-4d0a-9c41-2e5a7b9d1f01"),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Regular user",
+                            Name = "User",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("6f1c8a52-3b7e-4d0a-9c41-2e5a7b9d1f02"),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Super administrator",
+                            Name = "SuperAdmin",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("SocialNetwork.Auth.Entities.Session", b =>
