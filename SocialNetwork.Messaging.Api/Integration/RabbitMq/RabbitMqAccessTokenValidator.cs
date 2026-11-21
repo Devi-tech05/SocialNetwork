@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
+using SocialNetwork.EventBus.Connection;
 using SocialNetwork.Messaging.Api.Authentication;
 using SocialNetwork.Messaging.Api.Integration.RabbitMq.Contracts;
 using SocialNetwork.Messaging.Services.Exceptions;
@@ -13,7 +14,7 @@ namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
 
 public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsyncDisposable
 {
-    private readonly RabbitMqConnectionProvider _connections;
+    private readonly IRabbitMqConnectionProvider _connections;
     private readonly RabbitMqOptions _options;
     private readonly ILogger<RabbitMqAccessTokenValidator> _logger;
     private readonly ConcurrentDictionary<string, TaskCompletionSource<SessionValidationReply>> _pendingReplies = new();
@@ -22,7 +23,7 @@ public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsync
     private IChannel? _channel;
 
     public RabbitMqAccessTokenValidator(
-        RabbitMqConnectionProvider connections,
+        IRabbitMqConnectionProvider connections,
         IOptions<RabbitMqOptions> options,
         ILogger<RabbitMqAccessTokenValidator> logger)
     {

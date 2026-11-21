@@ -2,7 +2,7 @@ namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
 
 public static class MessagingTopology
 {
-    public const string DeadLetterExchange = "messaging.dlx";
+    public const string AuditRetentionQueue = "messaging.audit.retained";
 
     public static class SocialGraph
     {

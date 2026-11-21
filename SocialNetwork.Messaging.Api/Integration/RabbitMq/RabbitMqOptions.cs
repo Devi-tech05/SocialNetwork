@@ -16,8 +16,6 @@ public sealed class RabbitMqOptions
 
     public TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(10);
 
-    public TimeSpan ReconnectDelay { get; set; } = TimeSpan.FromSeconds(5);
-
     public TimeSpan ConnectionTimeout { get; set; } = TimeSpan.FromSeconds(5);
 
     public TimeSpan SessionValidationTimeout { get; set; } = TimeSpan.FromSeconds(5);
@@ -40,7 +38,6 @@ public sealed class RabbitMqOptions
             && OutboxBatchSize > 0
             && OutboxMaxAttempts > 0
             && RetryDelay > TimeSpan.Zero
-            && ReconnectDelay > TimeSpan.Zero
             && ConnectionTimeout > TimeSpan.Zero
             && SessionValidationTimeout > TimeSpan.Zero
             && OutboxPollInterval > TimeSpan.Zero;

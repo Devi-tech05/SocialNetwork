@@ -15,7 +15,7 @@ builder.Services.AddMessagingPersistence(
     builder.Configuration.GetConnectionString("MessagingDb")
         ?? throw new InvalidOperationException("Connection string 'MessagingDb' is not configured."));
 
-builder.Services.AddMessagingRabbitMq(builder.Configuration);
+builder.AddMessagingRabbitMq();
 
 builder.Services
     .AddAuthentication(SessionTokenAuthenticationHandler.SchemeName)

@@ -1,16 +1,12 @@
 using Microsoft.Extensions.Options;
+using SocialNetwork.EventBus.Connection;
 
 namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
 
-public sealed class FriendshipEventsConsumer : RabbitMqConsumerService<FriendshipEventHandler>
+public sealed class FriendshipEventsConsumer : MessagingConsumer<FriendshipEventHandler>
 {
-    public static readonly ConsumerDefinition Topology = new(
-        MessagingTopology.SocialGraph.Exchange,
-        MessagingTopology.SocialGraph.FriendshipQueue,
-        [MessagingTopology.SocialGraph.FriendshipAccepted, MessagingTopology.SocialGraph.FriendshipEnded]);
-
     public FriendshipEventsConsumer(
-        RabbitMqConnectionProvider connections,
+        IRabbitMqConnectionProvider connections,
         IServiceScopeFactory scopeFactory,
         IOptions<RabbitMqOptions> options,
         ILogger<FriendshipEventsConsumer> logger)
@@ -18,5 +14,10 @@ public sealed class FriendshipEventsConsumer : RabbitMqConsumerService<Friendshi
     {
     }
 
-    protected override ConsumerDefinition Definition => Topology;
+    protected override string QueueName => MessagingTopology.SocialGraph.FriendshipQueue;
+
+    protected override string Exchange => MessagingTopology.SocialGraph.Exchange;
+
+    protected override IReadOnlyCollection<string> RoutingKeys { get; } =
+        [MessagingTopology.SocialGraph.FriendshipAccepted, MessagingTopology.SocialGraph.FriendshipEnded];
 }
