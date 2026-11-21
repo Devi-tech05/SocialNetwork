@@ -23,6 +23,7 @@ namespace SocialNetwork.Auth.Services
         private const int NameMaxLength = 50;
         private const int EmailMaxLength = 256;
         private const int PasswordMinLength = 8;
+        private const int MinAge = 13;
 
         public RegistrationService(IPasswordHasher passwordHasher, IUnitOfWork uow, TimeProvider timeProvider)
         {
@@ -37,7 +38,10 @@ namespace SocialNetwork.Auth.Services
             var firstName = request.FirstName?.Trim() ?? string.Empty;
             var lastName = request.LastName?.Trim() ?? string.Empty;
 
-            Validate(email, request.Password, firstName, lastName, request.ConfirmPassword);
+            var timeNow = _timeProvider.GetUtcNow().UtcDateTime;
+
+            Validate(email, request.Password, firstName, lastName, request.ConfirmPassword,
+                request.DateOfBirth, DateOnly.FromDateTime(timeNow));
 
             var normizedEmail = email.ToUpperInvariant();
             if (await _uow.Users.ExistsByNormalizedEmailAsync(normizedEmail, ct))
@@ -47,8 +51,6 @@ namespace SocialNetwork.Auth.Services
 
             var userRole = await _uow.Roles.GetByNameAsync(RoleNames.User, ct)
                 ?? throw new InvalidOperationException($"Role {RoleNames.User} not found.");
-
-            var timeNow = _timeProvider.GetUtcNow().UtcDateTime;
 
             var user = new User
             {
@@ -70,9 +72,9 @@ namespace SocialNetwork.Auth.Services
             
             await _uow.OutboxMessages.AddAsync(new OutboxMessage
             {
-                Type = AuthEvents.UserRegistered,
+                Type = AuthEvents.RoutingKeys.UserRegistered,
                 UserId = user.Id,
-                Payload = JsonSerializer.Serialize(new UserRegisteredEvent(user.Id, firstName, lastName, timeNow)),
+                Payload = JsonSerializer.Serialize(new UserRegisteredEvent(user.Id, firstName, lastName, request.DateOfBirth!.Value, timeNow)),
                 OccurredAt = timeNow
             }, ct);
 
@@ -88,7 +90,8 @@ namespace SocialNetwork.Auth.Services
             return new RegisterResponse(user.Id);
         }
 
-        public static void Validate(string email, string? password, string firstName, string lastName, string? confirmPassword)
+        public static void Validate(string email, string? password, string firstName, string lastName, string? confirmPassword,
+            DateOnly? dateOfBirth, DateOnly today)
         {
             var errors = new Dictionary<string, string[]>();
 
@@ -121,6 +124,19 @@ namespace SocialNetwork.Auth.Services
             if (lastName.Length is > NameMaxLength or < NameMinLength)
             {
                 errors[nameof(RegisterRequest.LastName)] = ["Last name must be between 2 and 50 characters long."];
+            }
+
+            if (dateOfBirth is null)
+            {
+                errors[nameof(RegisterRequest.DateOfBirth)] = ["Date of birth is required."];
+            }
+            else if (dateOfBirth > today)
+            {
+                errors[nameof(RegisterRequest.DateOfBirth)] = ["Date of birth cannot be in the future."];
+            }
+            else if (dateOfBirth > today.AddYears(-MinAge))
+            {
+                errors[nameof(RegisterRequest.DateOfBirth)] = [$"You must be at least {MinAge} years old."];
             }
 
             if (errors.Count > 0)

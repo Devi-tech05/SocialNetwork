@@ -4,6 +4,7 @@ export interface RegisterRequest {
   lastName: string
   password: string
   confirmPassword: string
+  dateOfBirth: string
 }
 
 export interface RegisterResponse {
@@ -27,7 +28,7 @@ export async function register(request: RegisterRequest): Promise<RegisterResult
     const response = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(request),
+      body: JSON.stringify({ ...request, dateOfBirth: request.dateOfBirth || null }),
     })
 
     if (response.status === 201) {

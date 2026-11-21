@@ -9,6 +9,7 @@ const fields: { name: FieldName; label: string; type: string }[] = [
   { name: 'email', label: 'ელფოსტა', type: 'email' },
   { name: 'firstName', label: 'სახელი', type: 'text' },
   { name: 'lastName', label: 'გვარი', type: 'text' },
+  { name: 'dateOfBirth', label: 'დაბადების თარიღი', type: 'date' },
   { name: 'password', label: 'პაროლი', type: 'password' },
   { name: 'confirmPassword', label: 'გაიმეორეთ პაროლი', type: 'password' },
 ]
@@ -17,6 +18,7 @@ const emptyForm: RegisterRequest = {
   email: '',
   firstName: '',
   lastName: '',
+  dateOfBirth: '',
   password: '',
   confirmPassword: '',
 }

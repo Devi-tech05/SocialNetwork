@@ -5,9 +5,12 @@ public static class AuthEvents
 {
     public const string Exchange = "auth.events";
 
-    public const string UserRegistered = "user.registered";
-    public const string UserDeactivated = "user.deactivated";
-    public const string UserActivated = "user.activated";
-    public const string UserEmailChanged = "user.email-changed";
-    public const string TemporaryPasswordSet = "user.temporary-password-set";
+    public static class RoutingKeys
+    {
+        public const string UserRegistered = "user.registered";
+        public const string UserDeactivated = "user.deactivated";
+        public const string UserActivated = "user.activated";
+        public const string UserEmailChanged = "user.email-changed";
+        public const string TemporaryPasswordSet = "user.temporary-password-set";
+    }
 }

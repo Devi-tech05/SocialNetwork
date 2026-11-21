@@ -30,17 +30,18 @@ namespace SocialNetwork.Profile.Application.Implementations
                 UserId = e.UserId,
                 FirstName = e.FirstName,
                 LastName = e.LastName,
+                DateOfBirth = e.DateOfBirth,
                 RegisteredAt = e.RegisteredAt,
                 IsActive = true
             }, ct);
 
-            await AddInboxAsync(messageId, AuthEvents.UserRegistered, ct);
+            await AddInboxAsync(messageId, AuthEvents.RoutingKeys.UserRegistered, ct);
             await _unitOfWork.SaveChangesAsync(ct);
         }
         public Task HandleUserDeactivatedAsync(Guid messageId, UserDeactivatedEvent e, CancellationToken ct = default)
-            => SetActiveAsync(messageId, e.UserId, isActive: false, AuthEvents.UserDeactivated, ct);
+            => SetActiveAsync(messageId, e.UserId, isActive: false, AuthEvents.RoutingKeys.UserDeactivated, ct);
         public Task HandleUserActivatedAsync(Guid messageId, UserActivatedEvent e, CancellationToken ct = default)
-            => SetActiveAsync(messageId, e.UserId, isActive: true, AuthEvents.UserActivated, ct);
+            => SetActiveAsync(messageId, e.UserId, isActive: true, AuthEvents.RoutingKeys.UserActivated, ct);
         private async Task SetActiveAsync(Guid messageId, Guid userId, bool isActive, string eventType, CancellationToken ct)
         {
             if (await _unitOfWork.InboxMessages.IsProcessedAsync(messageId, ct))

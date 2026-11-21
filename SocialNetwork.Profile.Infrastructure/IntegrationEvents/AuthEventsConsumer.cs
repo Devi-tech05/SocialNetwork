@@ -17,9 +17,9 @@ public sealed class AuthEventsConsumer(
     protected override string QueueName => "profile.auth-events";
     protected override string Exchange => AuthEvents.Exchange;
     protected override IReadOnlyCollection<string> RoutingKeys =>
-        [AuthEvents.UserRegistered, 
-        AuthEvents.UserDeactivated, 
-        AuthEvents.UserActivated];
+        [AuthEvents.RoutingKeys.UserRegistered, 
+        AuthEvents.RoutingKeys.UserDeactivated, 
+        AuthEvents.RoutingKeys.UserActivated];
 
     protected override Task HandleAsync(
         IServiceProvider services, Guid messageId, string routingKey,
@@ -29,9 +29,9 @@ public sealed class AuthEventsConsumer(
 
         return routingKey switch
         {
-            AuthEvents.UserRegistered  => handler.HandleUserRegisteredAsync(messageId, Deserialize<UserRegisteredEvent>(body), ct),
-            AuthEvents.UserDeactivated => handler.HandleUserDeactivatedAsync(messageId, Deserialize<UserDeactivatedEvent>(body), ct),
-            AuthEvents.UserActivated   => handler.HandleUserActivatedAsync(messageId, Deserialize<UserActivatedEvent>(body), ct),
+            AuthEvents.RoutingKeys.UserRegistered  => handler.HandleUserRegisteredAsync(messageId, Deserialize<UserRegisteredEvent>(body), ct),
+            AuthEvents.RoutingKeys.UserDeactivated => handler.HandleUserDeactivatedAsync(messageId, Deserialize<UserDeactivatedEvent>(body), ct),
+            AuthEvents.RoutingKeys.UserActivated   => handler.HandleUserActivatedAsync(messageId, Deserialize<UserActivatedEvent>(body), ct),
             _ => throw new InvalidOperationException($"Unknown routing key '{routingKey}'.")
         };
     }
