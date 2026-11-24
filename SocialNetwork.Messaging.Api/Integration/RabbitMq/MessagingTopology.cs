@@ -17,14 +17,6 @@ public static class MessagingTopology
 
     public static class Auth
     {
-        public const string Exchange = "auth.events";
-
-        public const string UserRegistered = "user.registered";
-
-        public const string UserDeactivated = "user.deactivated";
-
-        public const string UserActivated = "user.activated";
-
         public const string UserStatusQueue = "messaging.auth.user-status";
 
         public const string SessionValidationQueue = "auth.session.validate";

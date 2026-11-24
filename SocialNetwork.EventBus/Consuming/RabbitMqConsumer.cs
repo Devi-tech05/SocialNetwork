@@ -1,7 +1,7 @@
-﻿using System.Text.Json;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System.Text.Json;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using SocialNetwork.EventBus.Connection;
@@ -19,14 +19,25 @@ public abstract class RabbitMqConsumer(
     protected abstract string Exchange { get; }
     protected abstract IReadOnlyCollection<string> RoutingKeys { get; }
     protected virtual ushort PrefetchCount => 10;
+    protected virtual int MaxHandleAttempts => 5;
+    protected virtual TimeSpan HandleRetryDelay => TimeSpan.FromSeconds(10);
 
     protected abstract Task HandleAsync(
         IServiceProvider services, Guid messageId, string routingKey,
         ReadOnlyMemory<byte> body, CancellationToken ct);
 
-    protected static T Deserialize<T>(ReadOnlyMemory<byte> body) =>
-        JsonSerializer.Deserialize<T>(body.Span)
-        ?? throw new JsonException($"Message body deserialized to null for {typeof(T).Name}.");
+    protected static T Deserialize<T>(ReadOnlyMemory<byte> body)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<T>(body.Span)
+                ?? throw new InvalidMessageException($"Message body is empty for {typeof(T).Name}.");
+        }
+        catch (JsonException ex)
+        {
+            throw new InvalidMessageException($"Message body is not a valid {typeof(T).Name}.", ex);
+        }
+    }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -125,11 +136,10 @@ public abstract class RabbitMqConsumer(
         {
             if (!Guid.TryParse(ea.BasicProperties.MessageId, out var messageId))
             {
-                throw new InvalidOperationException($"Invalid MessageId '{ea.BasicProperties.MessageId}'.");
+                throw new InvalidMessageException($"Invalid MessageId '{ea.BasicProperties.MessageId}'.");
             }
 
-            await using var scope = scopeFactory.CreateAsyncScope();
-            await HandleAsync(scope.ServiceProvider, messageId, ea.RoutingKey, ea.Body, ct);
+            await HandleWithRetryAsync(messageId, ea.RoutingKey, ea.Body, ct);
 
             await channel.BasicAckAsync(ea.DeliveryTag, multiple: false, CancellationToken.None);
         }
@@ -145,4 +155,32 @@ public abstract class RabbitMqConsumer(
             await channel.BasicNackAsync(ea.DeliveryTag, multiple: false, requeue: false, CancellationToken.None);
         }
     }
+
+    private async Task HandleWithRetryAsync(Guid messageId, string routingKey, ReadOnlyMemory<byte> body, CancellationToken ct)
+    {
+        var attempt = 1;
+
+        while (true)
+        {
+            try
+            {
+                await using var scope = scopeFactory.CreateAsyncScope();
+                await HandleAsync(scope.ServiceProvider, messageId, routingKey, body, ct);
+                return;
+            }
+            catch (Exception ex) when (CanRetry(ex, attempt, ct))
+            {
+                logger.LogWarning(ex, "Attempt {Attempt}/{Max} for {RoutingKey} failed; retrying in {Delay}.",
+                    attempt, MaxHandleAttempts, routingKey, HandleRetryDelay);
+            }
+
+            attempt++;
+            await Task.Delay(HandleRetryDelay, ct);
+        }
+    }
+
+    private bool CanRetry(Exception ex, int attempt, CancellationToken ct) =>
+        ex is not InvalidMessageException
+        && attempt < MaxHandleAttempts
+        && !ct.IsCancellationRequested;
 }

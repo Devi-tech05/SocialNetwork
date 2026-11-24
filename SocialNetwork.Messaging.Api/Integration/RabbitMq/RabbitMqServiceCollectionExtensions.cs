@@ -1,7 +1,9 @@
-using Microsoft.Extensions.Options;
 using SocialNetwork.EventBus;
 using SocialNetwork.EventBus.Outbox;
 using SocialNetwork.Messaging.Api.Authentication;
+using SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
+using SocialNetwork.Messaging.Api.Integration.RabbitMq.Outbox;
+using SocialNetwork.Messaging.Api.Integration.RabbitMq.SessionValidation;
 using SocialNetwork.Messaging.Contracts.Events;
 
 namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
@@ -15,16 +17,6 @@ public static class RabbitMqServiceCollectionExtensions
 
         services.AddOptions<RabbitMqOptions>()
             .Bind(configuration.GetSection(RabbitMqOptions.SectionName))
-            .Configure(options =>
-            {
-                var connectionString = configuration.GetConnectionString(RabbitMqOptions.ConnectionStringName);
-                if (!string.IsNullOrWhiteSpace(connectionString))
-                {
-                    options.ConnectionString = connectionString;
-                }
-            })
-            .Validate(options => options.HasValidConnectionString(),
-                $"Configure an amqp:// or amqps:// URI in 'ConnectionStrings:{RabbitMqOptions.ConnectionStringName}'.")
             .Validate(options => options.HasValidLimits(),
                 $"The '{RabbitMqOptions.SectionName}' settings must use positive limits and durations.")
             .ValidateOnStart();
@@ -37,20 +29,12 @@ public static class RabbitMqServiceCollectionExtensions
             factory.RequestedConnectionTimeout = settings.ConnectionTimeout;
         });
 
-        services.AddOptions<OutboxOptions>()
-            .Configure<IOptions<RabbitMqOptions>>((outbox, rabbitMq) =>
-            {
-                outbox.PollInterval = rabbitMq.Value.OutboxPollInterval;
-                outbox.BatchSize = rabbitMq.Value.OutboxBatchSize;
-            });
+        services.Configure<OutboxOptions>(configuration.GetSection($"{RabbitMqOptions.SectionName}:Outbox"));
 
         services.AddSingleton<AuditRetentionQueue>();
 
         services.AddSingleton<RabbitMqAccessTokenValidator>();
         services.AddSingleton<IAccessTokenValidator>(provider => provider.GetRequiredService<RabbitMqAccessTokenValidator>());
-
-        services.AddScoped<FriendshipEventHandler>();
-        services.AddScoped<AuthLifecycleEventHandler>();
 
         services.AddConsumer<FriendshipEventsConsumer>();
         services.AddConsumer<AuthLifecycleEventsConsumer>();

@@ -3,7 +3,7 @@ using SocialNetwork.EventBus.Outbox;
 using SocialNetwork.Messaging.Entities;
 using SocialNetwork.Messaging.Services.Abstractions.Persistence;
 
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
+namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.Outbox;
 
 // Feeds Messaging's existing OutboxMessage table to the shared OutboxPublisher.
 public sealed class OutboxStore : IOutboxStore

@@ -10,7 +10,7 @@ using SocialNetwork.Messaging.Api.Authentication;
 using SocialNetwork.Messaging.Api.Integration.RabbitMq.Contracts;
 using SocialNetwork.Messaging.Services.Exceptions;
 
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
+namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.SessionValidation;
 
 public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsyncDisposable
 {

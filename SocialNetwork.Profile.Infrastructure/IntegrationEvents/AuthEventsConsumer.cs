@@ -32,7 +32,7 @@ public sealed class AuthEventsConsumer(
             AuthEvents.RoutingKeys.UserRegistered  => handler.HandleUserRegisteredAsync(messageId, Deserialize<UserRegisteredEvent>(body), ct),
             AuthEvents.RoutingKeys.UserDeactivated => handler.HandleUserDeactivatedAsync(messageId, Deserialize<UserDeactivatedEvent>(body), ct),
             AuthEvents.RoutingKeys.UserActivated   => handler.HandleUserActivatedAsync(messageId, Deserialize<UserActivatedEvent>(body), ct),
-            _ => throw new InvalidOperationException($"Unknown routing key '{routingKey}'.")
+            _ => throw new InvalidMessageException($"Unknown routing key '{routingKey}'.")
         };
     }
 }

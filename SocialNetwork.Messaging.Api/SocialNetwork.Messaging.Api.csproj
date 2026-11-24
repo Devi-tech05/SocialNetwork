@@ -5,6 +5,7 @@
     <ProjectReference Include="..\SocialNetwork.Messaging.Repositories\SocialNetwork.Messaging.Repositories.csproj" />
     <ProjectReference Include="..\SocialNetwork.Messaging.Contracts\SocialNetwork.Messaging.Contracts.csproj" />
     <ProjectReference Include="..\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
+    <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
