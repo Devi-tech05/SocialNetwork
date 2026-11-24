@@ -36,8 +36,8 @@ public static class RabbitMqServiceCollectionExtensions
         services.AddSingleton<RabbitMqAccessTokenValidator>();
         services.AddSingleton<IAccessTokenValidator>(provider => provider.GetRequiredService<RabbitMqAccessTokenValidator>());
 
-        services.AddConsumer<FriendshipEventsConsumer>();
-        services.AddConsumer<AuthLifecycleEventsConsumer>();
+        services.AddConsumer<SocialGraphEventsConsumer>();
+        services.AddConsumer<AuthEventsConsumer>();
         services.AddOutboxPublisher<OutboxStore>(MessagingEvents.Exchange);
 
         return builder;

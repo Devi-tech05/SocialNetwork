@@ -7,15 +7,15 @@ using SocialNetwork.Messaging.Services.Abstractions.Services;
 
 namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
 
-public sealed class AuthLifecycleEventsConsumer(
+public sealed class AuthEventsConsumer(
     IRabbitMqConnectionProvider connections,
     IServiceScopeFactory scopeFactory,
     IOptions<RabbitMqOptions> options,
-    ILogger<AuthLifecycleEventsConsumer> logger)
+    ILogger<AuthEventsConsumer> logger)
     : RabbitMqConsumer(connections, scopeFactory, logger)
 {
     private readonly RabbitMqOptions _options = options.Value;
-    private readonly ILogger<AuthLifecycleEventsConsumer> _logger = logger;
+    private readonly ILogger<AuthEventsConsumer> _logger = logger;
 
     protected override string QueueName => MessagingTopology.Auth.UserStatusQueue;
     protected override string Exchange => AuthEvents.Exchange;

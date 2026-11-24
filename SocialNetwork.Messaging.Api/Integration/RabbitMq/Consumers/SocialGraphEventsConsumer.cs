@@ -6,15 +6,15 @@ using SocialNetwork.Messaging.Services.Abstractions.Services;
 
 namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
 
-public sealed class FriendshipEventsConsumer(
+public sealed class SocialGraphEventsConsumer(
     IRabbitMqConnectionProvider connections,
     IServiceScopeFactory scopeFactory,
     IOptions<RabbitMqOptions> options,
-    ILogger<FriendshipEventsConsumer> logger)
+    ILogger<SocialGraphEventsConsumer> logger)
     : RabbitMqConsumer(connections, scopeFactory, logger)
 {
     private readonly RabbitMqOptions _options = options.Value;
-    private readonly ILogger<FriendshipEventsConsumer> _logger = logger;
+    private readonly ILogger<SocialGraphEventsConsumer> _logger = logger;
 
     protected override string QueueName => MessagingTopology.SocialGraph.FriendshipQueue;
     protected override string Exchange => MessagingTopology.SocialGraph.Exchange;
