@@ -1,20 +1,17 @@
-using Microsoft.Extensions.Options;
 using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Contracts.Events.Lifecycle;
 using SocialNetwork.EventBus.Connection;
 using SocialNetwork.EventBus.Consuming;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
+namespace SocialNetwork.Messaging.Api.RabbitMq.Consumers;
 
 public sealed class AuthEventsConsumer(
     IRabbitMqConnectionProvider connections,
     IServiceScopeFactory scopeFactory,
-    IOptions<RabbitMqOptions> options,
     ILogger<AuthEventsConsumer> logger)
     : RabbitMqConsumer(connections, scopeFactory, logger)
 {
-    private readonly RabbitMqOptions _options = options.Value;
     private readonly ILogger<AuthEventsConsumer> _logger = logger;
 
     protected override string QueueName => MessagingTopology.Auth.UserStatusQueue;
@@ -24,10 +21,6 @@ public sealed class AuthEventsConsumer(
         AuthEvents.RoutingKeys.UserDeactivated,
         AuthEvents.RoutingKeys.UserActivated];
 
-    protected override ushort PrefetchCount => _options.PrefetchCount;
-    protected override int MaxHandleAttempts => _options.MaxDeliveryAttempts;
-    protected override TimeSpan HandleRetryDelay => _options.RetryDelay;
-
     protected override async Task HandleAsync(
         IServiceProvider services, Guid messageId, string routingKey,
         ReadOnlyMemory<byte> body, CancellationToken ct)
@@ -36,9 +29,9 @@ public sealed class AuthEventsConsumer(
 
         var (userId, isActive, changedAt) = routingKey switch
         {
-            AuthEvents.RoutingKeys.UserRegistered => FromRegistered(Deserialize<UserRegisteredEvent>(body)),
-            AuthEvents.RoutingKeys.UserDeactivated => FromDeactivated(Deserialize<UserDeactivatedEvent>(body)),
-            AuthEvents.RoutingKeys.UserActivated => FromActivated(Deserialize<UserActivatedEvent>(body)),
+            AuthEvents.RoutingKeys.UserRegistered => Map(Deserialize<UserRegisteredEvent>(body)),
+            AuthEvents.RoutingKeys.UserDeactivated => Map(Deserialize<UserDeactivatedEvent>(body)),
+            AuthEvents.RoutingKeys.UserActivated => Map(Deserialize<UserActivatedEvent>(body)),
             _ => throw new InvalidMessageException($"Routing key '{routingKey}' is not a user status event.")
         };
 
@@ -57,12 +50,11 @@ public sealed class AuthEventsConsumer(
         _logger.LogInformation("User status event {RoutingKey}: {Result}.", routingKey, result);
     }
 
-    private static (Guid UserId, bool IsActive, DateTime ChangedAt) FromRegistered(UserRegisteredEvent e) =>
-        (e.UserId, true, e.RegisteredAt);
-
-    private static (Guid UserId, bool IsActive, DateTime ChangedAt) FromDeactivated(UserDeactivatedEvent e) =>
-        (e.UserId, false, e.DeactivatedAt);
-
-    private static (Guid UserId, bool IsActive, DateTime ChangedAt) FromActivated(UserActivatedEvent e) =>
-        (e.UserId, true, e.ActivatedAt);
+    private static (Guid UserId, bool IsActive, DateTime ChangedAt) Map(object e) => e switch
+    {
+        UserRegisteredEvent r => (r.UserId, true, r.RegisteredAt),
+        UserDeactivatedEvent d => (d.UserId, false, d.DeactivatedAt),
+        UserActivatedEvent a => (a.UserId, true, a.ActivatedAt),
+        _ => throw new InvalidMessageException($"Unsupported event {e.GetType().Name}.")
+    };
 }

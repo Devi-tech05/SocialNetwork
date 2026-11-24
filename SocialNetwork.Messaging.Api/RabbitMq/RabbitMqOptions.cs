@@ -1,4 +1,4 @@
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
+namespace SocialNetwork.Messaging.Api.RabbitMq;
 
 public sealed class RabbitMqOptions
 {
@@ -8,12 +8,6 @@ public sealed class RabbitMqOptions
 
     public string ClientName { get; set; } = "SocialNetwork.Messaging";
 
-    public ushort PrefetchCount { get; set; } = 10;
-
-    public int MaxDeliveryAttempts { get; set; } = 5;
-
-    public TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(10);
-
     public TimeSpan ConnectionTimeout { get; set; } = TimeSpan.FromSeconds(5);
 
     public TimeSpan SessionValidationTimeout { get; set; } = TimeSpan.FromSeconds(5);
@@ -22,10 +16,7 @@ public sealed class RabbitMqOptions
 
     public bool HasValidLimits()
     {
-        return PrefetchCount > 0
-            && MaxDeliveryAttempts > 0
-            && OutboxMaxAttempts > 0
-            && RetryDelay > TimeSpan.Zero
+        return OutboxMaxAttempts > 0
             && ConnectionTimeout > TimeSpan.Zero
             && SessionValidationTimeout > TimeSpan.Zero;
     }

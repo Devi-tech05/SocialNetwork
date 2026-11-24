@@ -1,4 +1,4 @@
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
+namespace SocialNetwork.Messaging.Api.RabbitMq;
 
 public static class MessagingTopology
 {

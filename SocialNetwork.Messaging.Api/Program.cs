@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using SocialNetwork.Messaging.Api;
 using SocialNetwork.Messaging.Api.Authentication;
-using SocialNetwork.Messaging.Api.Integration.RabbitMq;
+using SocialNetwork.Messaging.Api.RabbitMq;
 using SocialNetwork.Messaging.Repositories;
 using SocialNetwork.Messaging.Services;
 

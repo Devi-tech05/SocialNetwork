@@ -1,19 +1,16 @@
-using Microsoft.Extensions.Options;
 using SocialNetwork.EventBus.Connection;
 using SocialNetwork.EventBus.Consuming;
-using SocialNetwork.Messaging.Api.Integration.RabbitMq.Contracts;
+using SocialNetwork.Messaging.Api.RabbitMq.Events;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
+namespace SocialNetwork.Messaging.Api.RabbitMq.Consumers;
 
 public sealed class SocialGraphEventsConsumer(
     IRabbitMqConnectionProvider connections,
     IServiceScopeFactory scopeFactory,
-    IOptions<RabbitMqOptions> options,
     ILogger<SocialGraphEventsConsumer> logger)
     : RabbitMqConsumer(connections, scopeFactory, logger)
 {
-    private readonly RabbitMqOptions _options = options.Value;
     private readonly ILogger<SocialGraphEventsConsumer> _logger = logger;
 
     protected override string QueueName => MessagingTopology.SocialGraph.FriendshipQueue;
@@ -21,10 +18,6 @@ public sealed class SocialGraphEventsConsumer(
     protected override IReadOnlyCollection<string> RoutingKeys =>
         [MessagingTopology.SocialGraph.FriendshipAccepted,
         MessagingTopology.SocialGraph.FriendshipEnded];
-
-    protected override ushort PrefetchCount => _options.PrefetchCount;
-    protected override int MaxHandleAttempts => _options.MaxDeliveryAttempts;
-    protected override TimeSpan HandleRetryDelay => _options.RetryDelay;
 
     protected override async Task HandleAsync(
         IServiceProvider services, Guid messageId, string routingKey,

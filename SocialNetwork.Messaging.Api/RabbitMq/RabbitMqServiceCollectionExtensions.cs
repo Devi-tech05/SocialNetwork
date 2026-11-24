@@ -1,12 +1,12 @@
 using SocialNetwork.EventBus;
 using SocialNetwork.EventBus.Outbox;
 using SocialNetwork.Messaging.Api.Authentication;
-using SocialNetwork.Messaging.Api.Integration.RabbitMq.Consumers;
-using SocialNetwork.Messaging.Api.Integration.RabbitMq.Outbox;
-using SocialNetwork.Messaging.Api.Integration.RabbitMq.SessionValidation;
+using SocialNetwork.Messaging.Api.RabbitMq.Consumers;
+using SocialNetwork.Messaging.Api.RabbitMq.Outbox;
+using SocialNetwork.Messaging.Api.RabbitMq.SessionValidation;
 using SocialNetwork.Messaging.Contracts.Events;
 
-namespace SocialNetwork.Messaging.Api.Integration.RabbitMq;
+namespace SocialNetwork.Messaging.Api.RabbitMq;
 
 public static class RabbitMqServiceCollectionExtensions
 {
