@@ -1,8 +1,9 @@
+using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using SocialNetwork.EventBus.Connection;
 using SocialNetwork.Messaging.Contracts.Events;
 
-namespace SocialNetwork.Messaging.Api.RabbitMq.Outbox;
+namespace SocialNetwork.Messaging.Repositories.RabbitMq.Outbox;
 
 // The shared OutboxPublisher publishes with mandatory: false, so RabbitMQ silently drops an event that no
 // queue is bound to. No service consumes Messaging's audit events yet, so this durable queue is bound to

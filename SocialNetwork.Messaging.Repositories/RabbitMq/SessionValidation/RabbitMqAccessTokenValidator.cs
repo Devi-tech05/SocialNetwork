@@ -2,15 +2,16 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
 using SocialNetwork.EventBus.Connection;
-using SocialNetwork.Messaging.Api.Authentication;
+using SocialNetwork.Messaging.Services.Abstractions.Integration;
 using SocialNetwork.Auth.Contracts.SessionValidation;
 using SocialNetwork.Messaging.Services.Exceptions;
 
-namespace SocialNetwork.Messaging.Api.RabbitMq.SessionValidation;
+namespace SocialNetwork.Messaging.Repositories.RabbitMq.SessionValidation;
 
 public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsyncDisposable
 {
@@ -46,7 +47,7 @@ public sealed class RabbitMqAccessTokenValidator : IAccessTokenValidator, IAsync
                     throw new DependencyUnavailableException("The Auth service confirmed a session without a user id.");
                 }
 
-                var isSuperAdmin = reply.Roles?.Contains(SessionTokenAuthenticationHandler.SuperAdminRole, StringComparer.Ordinal) == true;
+                var isSuperAdmin = reply.Roles?.Contains(AuthenticatedUser.SuperAdminRole, StringComparer.Ordinal) == true;
                 return new AuthenticatedUser(userId, isSuperAdmin, reply.Status == SessionValidationStatus.MustChangePassword);
 
             case SessionValidationStatus.Invalid:

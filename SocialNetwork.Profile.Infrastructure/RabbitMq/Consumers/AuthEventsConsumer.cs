@@ -6,7 +6,7 @@ using SocialNetwork.EventBus.Connection;
 using SocialNetwork.EventBus.Consuming;
 using SocialNetwork.Profile.Application.Abstractions.Services;
 
-namespace SocialNetwork.Profile.Infrastructure.IntegrationEvents;
+namespace SocialNetwork.Profile.Infrastructure.RabbitMq.Consumers;
 
 public sealed class AuthEventsConsumer(
     IRabbitMqConnectionProvider connections,

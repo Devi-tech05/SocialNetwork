@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace SocialNetwork.Messaging.Api.RabbitMq;
+namespace SocialNetwork.Messaging.Repositories.RabbitMq;
 
 public static class IntegrationJson
 {

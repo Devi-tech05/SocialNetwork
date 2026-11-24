@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using SocialNetwork.Messaging.Services.Abstractions.Integration;
 using SocialNetwork.Messaging.Services.Exceptions;
 
 namespace SocialNetwork.Messaging.Api.Authentication;
@@ -11,7 +12,7 @@ public sealed class SessionTokenAuthenticationHandler : AuthenticationHandler<Au
 {
     public const string SchemeName = "SessionToken";
 
-    public const string SuperAdminRole = "SuperAdmin";
+    public const string SuperAdminRole = AuthenticatedUser.SuperAdminRole;
 
     public const string MustChangePasswordClaim = "must_change_password";
 

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SocialNetwork.EventBus;
-using SocialNetwork.Profile.Infrastructure.IntegrationEvents;
+using SocialNetwork.Profile.Infrastructure.RabbitMq.Consumers;
 using SocialNetwork.Profile.Infrastructure.Persistence;
 using SocialNetwork.Profile.Application.Abstractions.Persistence;
 

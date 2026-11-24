@@ -4,14 +4,10 @@
     <ProjectReference Include="..\SocialNetwork.Messaging.Services\SocialNetwork.Messaging.Services.csproj" />
     <ProjectReference Include="..\SocialNetwork.Messaging.Repositories\SocialNetwork.Messaging.Repositories.csproj" />
     <ProjectReference Include="..\SocialNetwork.Messaging.Contracts\SocialNetwork.Messaging.Contracts.csproj" />
-    <ProjectReference Include="..\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
-    <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.RabbitMQ.Client" Version="13.6.4" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
-    <PackageReference Include="RabbitMQ.Client" Version="7.2.2" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,4 +1,4 @@
-namespace SocialNetwork.Messaging.Api.RabbitMq;
+namespace SocialNetwork.Messaging.Repositories.RabbitMq;
 
 public sealed class RabbitMqOptions
 {

@@ -1,4 +1,4 @@
-namespace SocialNetwork.Messaging.Api.Authentication;
+namespace SocialNetwork.Messaging.Services.Abstractions.Integration;
 
 public interface IAccessTokenValidator
 {

@@ -1,9 +1,11 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using SocialNetwork.EventBus.Connection;
 using SocialNetwork.EventBus.Consuming;
-using SocialNetwork.Messaging.Api.RabbitMq.Events;
+using SocialNetwork.Messaging.Repositories.RabbitMq.Events;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 
-namespace SocialNetwork.Messaging.Api.RabbitMq.Consumers;
+namespace SocialNetwork.Messaging.Repositories.RabbitMq.Consumers;
 
 public sealed class SocialGraphEventsConsumer(
     IRabbitMqConnectionProvider connections,
