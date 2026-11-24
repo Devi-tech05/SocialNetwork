@@ -1,0 +1,57 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using SocialNetwork.Messaging.Api;
+using SocialNetwork.Messaging.Api.Authentication;
+using SocialNetwork.Messaging.Api.Integration.RabbitMq;
+using SocialNetwork.Messaging.Repositories;
+using SocialNetwork.Messaging.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+
+builder.Services.AddMessagingServices();
+builder.Services.AddMessagingPersistence(
+    builder.Configuration.GetConnectionString("MessagingDb")
+        ?? throw new InvalidOperationException("Connection string 'MessagingDb' is not configured."));
+
+builder.AddMessagingRabbitMq();
+
+builder.Services
+    .AddAuthentication(SessionTokenAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, SessionTokenAuthenticationHandler>(
+        SessionTokenAuthenticationHandler.SchemeName, configureOptions: null);
+
+var sessionPolicy = new AuthorizationPolicyBuilder(SessionTokenAuthenticationHandler.SchemeName)
+    .RequireAuthenticatedUser()
+    .RequireAssertion(context =>
+        !context.User.HasClaim(SessionTokenAuthenticationHandler.MustChangePasswordClaim, "true"))
+    .Build();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.DefaultPolicy = sessionPolicy;
+    options.FallbackPolicy = sessionPolicy;
+});
+
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<MessagingExceptionHandler>();
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi().AllowAnonymous();
+}
+
+app.MapControllers();
+
+app.Run();
