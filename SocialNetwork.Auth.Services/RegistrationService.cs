@@ -10,6 +10,8 @@ using System.Text.Json;
 using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Contracts.Events.Lifecycle;
 using SocialNetwork.Auth.Entities.Exceptions;
+using SocialNetwork.Auth.Services.Models;
+using SocialNetwork.Auth.Services.Security;
 
 namespace SocialNetwork.Auth.Services
 {
@@ -32,7 +34,7 @@ namespace SocialNetwork.Auth.Services
             _timeProvider = timeProvider;
         }
 
-        public async Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken ct)
+        public async Task<AuthResult> RegisterAsync(RegisterRequest request, CancellationToken ct)
         {
             var email = request.Email?.Trim() ?? string.Empty;
             var firstName = request.FirstName?.Trim() ?? string.Empty;
@@ -78,6 +80,9 @@ namespace SocialNetwork.Auth.Services
                 OccurredAt = timeNow
             }, ct);
 
+            var (session, token) = SessionTokens.CreateSession(user.Id, timeNow);
+            await _uow.Sessions.AddAsync(session, ct);
+
             try
             {
                 await _uow.SaveChangesAsync(ct);
@@ -87,7 +92,7 @@ namespace SocialNetwork.Auth.Services
                 throw new ConflictException("Email is already in use.");
             }
 
-            return new RegisterResponse(user.Id);
+            return new AuthResult(user.Id, token, session.ExpiresAt);
         }
 
         public static void Validate(string email, string? password, string firstName, string lastName, string? confirmPassword,

@@ -28,6 +28,33 @@ public sealed class AuthExceptionHandler : IExceptionHandler
                 };
                 break;
 
+            case UnauthorizedException unauthorized:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status401Unauthorized,
+                    Title = "Unauthorized",
+                    Detail = unauthorized.Message
+                };
+                break;
+
+            case ForbiddenException forbidden:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status403Forbidden,
+                    Title = "Forbidden",
+                    Detail = forbidden.Message
+                };
+                break;
+
+            case LockedException locked:
+                problem = new ProblemDetails
+                {
+                    Status = StatusCodes.Status423Locked,
+                    Title = "Locked",
+                    Detail = locked.Message
+                };
+                break;
+
             default:
                 return false;
         }

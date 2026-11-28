@@ -11,6 +11,7 @@ public static class DependencyInjection
     public static IServiceCollection AddAuthServices(this IServiceCollection services)
     {
         services.AddScoped<IRegistrationService, RegistrationService>();
+        services.AddScoped<IAuthService, AuthService>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.TryAddSingleton(TimeProvider.System);
 

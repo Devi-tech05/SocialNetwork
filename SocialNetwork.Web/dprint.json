@@ -1,0 +1,18 @@
+{
+  "indentWidth": 4,
+  "useTabs": false,
+  "lineWidth": 110,
+  "typescript": {
+    "semicolons": "always",
+    "quoteStyle": "preferSingle",
+    "jsx.quoteStyle": "preferDouble",
+    "bracePosition": "nextLine",
+    "nextControlFlowPosition": "nextLine",
+    "trailingCommas": "onlyMultiLine"
+  },
+  "includes": ["src/**/*.{ts,tsx}", "vite.config.ts"],
+  "excludes": ["dist", "node_modules"],
+  "plugins": [
+    "npm:@dprint/typescript@0.101.0"
+  ]
+}

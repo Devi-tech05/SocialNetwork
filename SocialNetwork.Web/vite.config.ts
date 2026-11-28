@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite';
 import plugin from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -7,11 +7,16 @@ export default defineConfig({
     server: {
         port: 53771,
         proxy: {
+            '/api/profiles': {
+                target: 'https://localhost:7044',
+                secure: false,
+                changeOrigin: true,
+            },
             '/api': {
                 target: 'https://localhost:7239',
                 secure: false,
                 changeOrigin: true,
             },
         },
-    }
-})
+    },
+});

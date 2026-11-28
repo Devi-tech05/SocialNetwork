@@ -1,3 +1,4 @@
+using SocialNetwork.Profile.Api.ExceptionHandling;
 using SocialNetwork.Profile.Infrastructure;
 using SocialNetwork.Profile.Application;
 
@@ -7,6 +8,9 @@ builder.AddRabbitMQClient("rabbitmq");
 
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddExceptionHandler<ProfileExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 builder.Services.AddProfileApplication();
 builder.Services.AddProfileInfrastructure(
     builder.Configuration.GetConnectionString("ProfileDb")
@@ -14,9 +18,10 @@ builder.Services.AddProfileInfrastructure(
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
@@ -26,6 +31,8 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",
