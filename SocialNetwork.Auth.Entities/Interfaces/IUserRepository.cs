@@ -8,5 +8,5 @@ public interface IUserRepository : IBaseRepository<User>
 
     Task<User?> GetWithRolesAsync(Guid id, CancellationToken cancellationToken = default);
 
-    Task RegisterFailedLoginAsync(Guid userId, int maxAttempts, DateTime lockoutUntil, CancellationToken ct = default);
+    Task AccessFailedAsync(Guid userId, int maxAttempts, DateTime lockoutUntil, CancellationToken ct = default);
 }

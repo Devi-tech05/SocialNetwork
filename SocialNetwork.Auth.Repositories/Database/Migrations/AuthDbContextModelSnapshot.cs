@@ -105,6 +105,14 @@ namespace SocialNetwork.Auth.Repositories.Database.Migrations
                             Description = "Super administrator",
                             Name = "SuperAdmin",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("6f1c8a52-3b7e-4d0a-9c41-2e5a7b9d1f03"),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Administrator",
+                            Name = "Admin",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

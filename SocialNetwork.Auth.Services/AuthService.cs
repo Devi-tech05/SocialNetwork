@@ -49,7 +49,7 @@ namespace SocialNetwork.Auth.Services
 
             if (!_passwordHasher.Verify(request.Password, user.PasswordHash))
             {
-                await _uow.Users.RegisterFailedLoginAsync(user.Id, MaxFailedAttempts, timeNow.Add(LockoutDuration), ct);
+                await _uow.Users.AccessFailedAsync(user.Id, MaxFailedAttempts, timeNow.Add(LockoutDuration), ct);
                 throw new UnauthorizedException("Invalid email or password.");
             }
 

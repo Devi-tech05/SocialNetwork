@@ -30,7 +30,7 @@ public class UserRepository : BaseRepository<User>, IUserRepository
             .FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
     }
 
-    public Task RegisterFailedLoginAsync(Guid userId, int maxAttempts, DateTime lockoutUntil, CancellationToken ct = default)
+    public Task AccessFailedAsync(Guid userId, int maxAttempts, DateTime lockoutUntil, CancellationToken ct = default)
     {
         return DbSet
                .Where(u => u.Id == userId)
