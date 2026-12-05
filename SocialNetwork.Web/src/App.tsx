@@ -7,6 +7,7 @@ import { useAuth } from './auth/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
+import { VerifyEmailPage } from './pages/VerifyEmailPage';
 
 function getInitials(profile: UserProfile | null): string
 {
@@ -74,6 +75,7 @@ export default function App()
                     <Route path="/register" element={<RegisterPage />} />
                     <Route path="/profile/:userId" element={<ProfilePage />} />
                     <Route path="/login" element={<LoginPage />} />
+                    <Route path="/verify-email" element={<VerifyEmailPage />} />
                     <Route path="*" element={<Navigate to="/register" replace />} />
                 </Routes>
             )}

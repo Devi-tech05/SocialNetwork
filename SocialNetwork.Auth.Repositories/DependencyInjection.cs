@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddDbContext<AuthDbContext>(options => options.UseSqlServer(connectionString));
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IPendingRegistrationRepository, PendingRegistrationRepository>();
 
         return services;
     }

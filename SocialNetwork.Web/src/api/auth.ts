@@ -22,7 +22,7 @@ interface ProblemDetails
 }
 
 export type RegisterResult =
-    | { kind: 'success'; session: AuthSession; }
+    | { kind: 'success'; email: string; }
     | { kind: 'validation'; errors: Record<string, string[]>; }
     | { kind: 'conflict'; message: string; }
     | { kind: 'error'; };
@@ -37,9 +37,10 @@ export async function register(request: RegisterRequest): Promise<RegisterResult
             body: JSON.stringify({ ...request, dateOfBirth: request.dateOfBirth || null }),
         });
 
-        if (response.status === 201)
+        if (response.status === 202)
         {
-            return { kind: 'success', session: (await response.json()) as AuthSession };
+            const body = (await response.json()) as { email: string; };
+            return { kind: 'success', email: body.email };
         }
 
         if (response.status === 400)
@@ -111,6 +112,63 @@ export async function login(email: string, password: string): Promise<LoginResul
     catch
     {
         return { kind: 'error' };
+    }
+}
+
+export type VerifyEmailResult =
+    | { kind: 'success'; session: AuthSession; }
+    | { kind: 'invalidCode'; }
+    | { kind: 'forbidden'; }
+    | { kind: 'error'; };
+
+export async function verifyEmail(email: string, code: string): Promise<VerifyEmailResult>
+{
+    try
+    {
+        const response = await fetch('/api/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code }),
+        });
+
+        if (response.status === 200)
+        {
+            return { kind: 'success', session: (await response.json()) as AuthSession };
+        }
+
+        if (response.status === 400)
+        {
+            return { kind: 'invalidCode' };
+        }
+
+        if (response.status === 403)
+        {
+            return { kind: 'forbidden' };
+        }
+
+        return { kind: 'error' };
+    }
+    catch
+    {
+        return { kind: 'error' };
+    }
+}
+
+export async function resendCode(email: string): Promise<boolean>
+{
+    try
+    {
+        const response = await fetch('/api/auth/resend-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+        });
+
+        return response.status === 204;
+    }
+    catch
+    {
+        return false;
     }
 }
 

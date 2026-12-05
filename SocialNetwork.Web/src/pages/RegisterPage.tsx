@@ -31,7 +31,7 @@ export function RegisterPage()
     const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
     const [formError, setFormError] = useState<string | null>(null);
     const navigate = useNavigate();
-    const { session, signIn } = useAuth();
+    const { session } = useAuth();
     const [submitting, setSubmitting] = useState(false);
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) =>
@@ -56,8 +56,7 @@ export function RegisterPage()
 
         if (result.kind === 'success')
         {
-            signIn(result.session);
-            navigate(`/profile/${result.session.userId}`);
+            navigate('/verify-email', { state: { email: result.email } });
             return;
         }
         else if (result.kind === 'validation')

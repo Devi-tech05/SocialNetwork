@@ -18,6 +18,7 @@ public class UnitOfWork : IUnitOfWork
     private IRoleRepository? _roles;
     private IUserRoleRepository? _userRoles;
     private IOutboxMessageRepository? _outboxMessages;
+    private IPendingRegistrationRepository? _pendingRegistrations;
 
     public UnitOfWork(AuthDbContext context)
     {
@@ -33,6 +34,8 @@ public class UnitOfWork : IUnitOfWork
     public IUserRoleRepository UserRoles => _userRoles ??= new UserRoleRepository(_context);
 
     public IOutboxMessageRepository OutboxMessages => _outboxMessages ??= new OutboxMessageRepository(_context);
+
+    public IPendingRegistrationRepository PendingRegistrations => _pendingRegistrations ??= new PendingRegistrationRepository(_context);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

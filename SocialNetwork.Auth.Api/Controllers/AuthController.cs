@@ -14,9 +14,25 @@ public class AuthController(IRegistrationService registrationService, IAuthServi
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request, CancellationToken ct)
     {
-        var result = await registrationService.RegisterAsync(request, ct);
+        var response = await registrationService.RegisterAsync(request, ct);
 
-        return StatusCode(StatusCodes.Status201Created, SignIn(result));
+        return StatusCode(StatusCodes.Status202Accepted, response);
+    }
+
+    [HttpPost("verify-email")]
+    public async Task<IActionResult> VerifyEmail(VerifyEmailRequest request, CancellationToken ct)
+    {
+        var result = await registrationService.ConfirmEmailAsync(request, ct);
+
+        return Ok(SignIn(result));
+    }
+
+    [HttpPost("resend-code")]
+    public async Task<IActionResult> ResendCode(ResendCodeRequest request, CancellationToken ct)
+    {
+        await registrationService.ResendCodeAsync(request, ct);
+
+        return NoContent();
     }
 
     [HttpPost("login")]
