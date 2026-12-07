@@ -3,7 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SocialNetwork.Profile.Domain\SocialNetwork.Profile.Domain.csproj" />
     <ProjectReference Include="..\SocialNetwork.Profile.Application\SocialNetwork.Profile.Application.csproj" />
-    <ProjectReference Include="..\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
+    <ProjectReference Include="..\..\Shared\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
   </ItemGroup>
 
   <ItemGroup>

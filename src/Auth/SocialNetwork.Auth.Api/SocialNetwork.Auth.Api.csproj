@@ -3,7 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SocialNetwork.Auth.Services\SocialNetwork.Auth.Services.csproj" />
     <ProjectReference Include="..\SocialNetwork.Auth.Repositories\SocialNetwork.Auth.Repositories.csproj" />
-    <ProjectReference Include="..\SocialNetwork.Localization\SocialNetwork.Localization.csproj" />
+    <ProjectReference Include="..\..\Shared\SocialNetwork.Localization\SocialNetwork.Localization.csproj" />
   </ItemGroup>
 
   <ItemGroup>

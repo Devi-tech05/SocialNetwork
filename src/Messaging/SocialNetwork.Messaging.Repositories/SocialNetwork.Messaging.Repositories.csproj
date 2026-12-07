@@ -4,8 +4,8 @@
     <ProjectReference Include="..\SocialNetwork.Messaging.Entities\SocialNetwork.Messaging.Entities.csproj" />
     <ProjectReference Include="..\SocialNetwork.Messaging.Services\SocialNetwork.Messaging.Services.csproj" />
     <ProjectReference Include="..\SocialNetwork.Messaging.Contracts\SocialNetwork.Messaging.Contracts.csproj" />
-    <ProjectReference Include="..\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
-    <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shared\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
+    <ProjectReference Include="..\..\Auth\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>

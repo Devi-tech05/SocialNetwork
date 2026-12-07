@@ -3,7 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SocialNetwork.Auth.Entities\SocialNetwork.Auth.Entities.csproj" />
     <ProjectReference Include="..\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj" />
-    <ProjectReference Include="..\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
+    <ProjectReference Include="..\..\Shared\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj" />
   </ItemGroup>
 
   <ItemGroup>

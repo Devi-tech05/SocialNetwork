@@ -18,11 +18,11 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 
 # Tables per database in FK-safe order (children first). Roles is seed/lookup data -> not touched.
 $databases = @(
-    @{ Name = 'Auth'; Key = 'AuthDb'; Api = 'SocialNetwork.Auth.Api'; Param = 'AuthConnectionString'
+    @{ Name = 'Auth'; Key = 'AuthDb'; Api = 'src\Auth\SocialNetwork.Auth.Api'; Param = 'AuthConnectionString'
        Tables = @('[auth].[UserRoles]', '[auth].[Sessions]', '[auth].[Users]', '[auth].[PendingRegistrations]', '[auth].[OutboxMessages]') },
-    @{ Name = 'Profile'; Key = 'ProfileDb'; Api = 'SocialNetwork.Profile.Api'; Param = 'ProfileConnectionString'
+    @{ Name = 'Profile'; Key = 'ProfileDb'; Api = 'src\Profile\SocialNetwork.Profile.Api'; Param = 'ProfileConnectionString'
        Tables = @('[profile].[InboxMessages]', '[profile].[OutboxMessages]', '[profile].[Profiles]') },
-    @{ Name = 'Messaging'; Key = 'MessagingDb'; Api = 'SocialNetwork.Messaging.Api'; Param = 'MessagingConnectionString'
+    @{ Name = 'Messaging'; Key = 'MessagingDb'; Api = 'src\Messaging\SocialNetwork.Messaging.Api'; Param = 'MessagingConnectionString'
        Tables = @('[dbo].[Message]', '[dbo].[Conversation]', '[dbo].[FriendPairReplica]', '[dbo].[UserStatusReplica]', '[dbo].[OutboxMessage]') }
 )
 # Message.Id is bigint identity (not int), so no identity reseed is done anywhere.

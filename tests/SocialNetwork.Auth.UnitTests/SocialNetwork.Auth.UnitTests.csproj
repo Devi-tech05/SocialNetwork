@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SocialNetwork.Auth.Repositories\SocialNetwork.Auth.Repositories.csproj" />
+    <ProjectReference Include="..\..\src\Auth\SocialNetwork.Auth.Repositories\SocialNetwork.Auth.Repositories.csproj" />
   </ItemGroup>
 
   <ItemGroup>

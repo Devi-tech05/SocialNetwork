@@ -3,61 +3,65 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.9.12128.139
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Entities", "SocialNetwork.Auth.Entities\SocialNetwork.Auth.Entities.csproj", "{2223B0A0-8CAD-4612-A616-0CF878CAE6DD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Entities", "src\Auth\SocialNetwork.Auth.Entities\SocialNetwork.Auth.Entities.csproj", "{2223B0A0-8CAD-4612-A616-0CF878CAE6DD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Repositories", "SocialNetwork.Auth.Repositories\SocialNetwork.Auth.Repositories.csproj", "{BB068C1F-6A52-4569-8DDD-45DA263F3D07}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Repositories", "src\Auth\SocialNetwork.Auth.Repositories\SocialNetwork.Auth.Repositories.csproj", "{BB068C1F-6A52-4569-8DDD-45DA263F3D07}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Services", "SocialNetwork.Auth.Services\SocialNetwork.Auth.Services.csproj", "{556C9558-3880-46E7-8BEE-9BFD19897268}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Services", "src\Auth\SocialNetwork.Auth.Services\SocialNetwork.Auth.Services.csproj", "{556C9558-3880-46E7-8BEE-9BFD19897268}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.UnitTests", "SocialNetwork.Auth.UnitTests\SocialNetwork.Auth.UnitTests.csproj", "{A367D62D-A749-49F6-9FB5-DFBFA724322F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.UnitTests", "tests\SocialNetwork.Auth.UnitTests\SocialNetwork.Auth.UnitTests.csproj", "{A367D62D-A749-49F6-9FB5-DFBFA724322F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.IntegrationTests", "SocialNetwork.Auth.IntegrationTests\SocialNetwork.Auth.IntegrationTests.csproj", "{71DE4168-BF98-4E5E-9483-A432D9DBDF7E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.IntegrationTests", "tests\SocialNetwork.Auth.IntegrationTests\SocialNetwork.Auth.IntegrationTests.csproj", "{71DE4168-BF98-4E5E-9483-A432D9DBDF7E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Api", "SocialNetwork.Auth.Api\SocialNetwork.Auth.Api.csproj", "{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Api", "src\Auth\SocialNetwork.Auth.Api\SocialNetwork.Auth.Api.csproj", "{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{F198C6F0-3DB6-4CE5-8A56-4D07D489012C}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F198C6F0-3DB6-4CE5-8A56-4D07D489012C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Auth", "Auth", "{1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Contracts", "SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj", "{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Auth.Contracts", "src\Auth\SocialNetwork.Auth.Contracts\SocialNetwork.Auth.Contracts.csproj", "{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Profile", "Profile", "{46E2548A-3C35-BD68-F1C4-67BA357D59BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Api", "SocialNetwork.Profile.Api\SocialNetwork.Profile.Api.csproj", "{523F7575-B8E1-40EE-B783-A423B0F9D866}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Api", "src\Profile\SocialNetwork.Profile.Api\SocialNetwork.Profile.Api.csproj", "{523F7575-B8E1-40EE-B783-A423B0F9D866}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Contracts", "SocialNetwork.Profile.Contracts\SocialNetwork.Profile.Contracts.csproj", "{E9BE6382-A3DB-46D5-8B03-FDF80A65EF44}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Contracts", "src\Profile\SocialNetwork.Profile.Contracts\SocialNetwork.Profile.Contracts.csproj", "{E9BE6382-A3DB-46D5-8B03-FDF80A65EF44}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{D3E63236-71F8-4287-EA5F-5EA05D9C6DFF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Api.IntegrationTests", "tests\SocialNetwork.Profile.Api.IntegrationTests\SocialNetwork.Profile.Api.IntegrationTests.csproj", "{00329E4C-30EC-4AAF-A947-AAE9DC49D596}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Api.IntegrationTests", "SocialNetwork.Profile.Api.IntegrationTests\SocialNetwork.Profile.Api.IntegrationTests.csproj", "{00329E4C-30EC-4AAF-A947-AAE9DC49D596}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Domain", "src\Profile\SocialNetwork.Profile.Domain\SocialNetwork.Profile.Domain.csproj", "{92754685-6A35-4B2B-8792-53E024574EDF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Domain", "SocialNetwork.Profile.Domain\SocialNetwork.Profile.Domain.csproj", "{92754685-6A35-4B2B-8792-53E024574EDF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Application", "src\Profile\SocialNetwork.Profile.Application\SocialNetwork.Profile.Application.csproj", "{6FDBAC89-B6B8-40A0-9E2D-4FFC46744636}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Application", "SocialNetwork.Profile.Application\SocialNetwork.Profile.Application.csproj", "{6FDBAC89-B6B8-40A0-9E2D-4FFC46744636}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Infrastructure", "src\Profile\SocialNetwork.Profile.Infrastructure\SocialNetwork.Profile.Infrastructure.csproj", "{3D91612A-D6CA-48B0-BCFC-926303077872}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Infrastructure", "SocialNetwork.Profile.Infrastructure\SocialNetwork.Profile.Infrastructure.csproj", "{3D91612A-D6CA-48B0-BCFC-926303077872}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Application.Tests", "tests\SocialNetwork.Profile.Application.Tests\SocialNetwork.Profile.Application.Tests.csproj", "{6AA7E348-D73A-4030-8B0E-32653506298A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.Application.Tests", "SocialNetwork.Profile.Application.Tests\SocialNetwork.Profile.Application.Tests.csproj", "{6AA7E348-D73A-4030-8B0E-32653506298A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.EventBus", "src\Shared\SocialNetwork.EventBus\SocialNetwork.EventBus.csproj", "{2CF5D265-1A45-4B73-968A-9E31ACD66317}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.EventBus", "SocialNetwork.EventBus\SocialNetwork.EventBus.csproj", "{2CF5D265-1A45-4B73-968A-9E31ACD66317}"
-EndProject
-Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "SocialNetwork.Web", "SocialNetwork.Web\SocialNetwork.Web.esproj", "{A8DE185C-BE98-6BF3-4B5D-C0A18AF059B8}"
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "SocialNetwork.Web", "web\SocialNetwork.Web\SocialNetwork.Web.esproj", "{A8DE185C-BE98-6BF3-4B5D-C0A18AF059B8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Messaging", "Messaging", "{AA81E3CF-C1BB-70B4-13CB-5131BB298347}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Api", "SocialNetwork.Messaging.Api\SocialNetwork.Messaging.Api.csproj", "{4403C813-FBB7-4830-958E-A162C229058F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Api", "src\Messaging\SocialNetwork.Messaging.Api\SocialNetwork.Messaging.Api.csproj", "{4403C813-FBB7-4830-958E-A162C229058F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Services", "SocialNetwork.Messaging.Services\SocialNetwork.Messaging.Services.csproj", "{5F79011A-2A22-454A-A10F-B3518E0102C4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Services", "src\Messaging\SocialNetwork.Messaging.Services\SocialNetwork.Messaging.Services.csproj", "{5F79011A-2A22-454A-A10F-B3518E0102C4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Contracts", "SocialNetwork.Messaging.Contracts\SocialNetwork.Messaging.Contracts.csproj", "{8CF228D1-EB9A-4D28-B16B-7753F31CF9F5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Contracts", "src\Messaging\SocialNetwork.Messaging.Contracts\SocialNetwork.Messaging.Contracts.csproj", "{8CF228D1-EB9A-4D28-B16B-7753F31CF9F5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Entities", "SocialNetwork.Messaging.Entities\SocialNetwork.Messaging.Entities.csproj", "{1E3A1B56-3572-4D67-8CE2-DB04B98B1BA1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Entities", "src\Messaging\SocialNetwork.Messaging.Entities\SocialNetwork.Messaging.Entities.csproj", "{1E3A1B56-3572-4D67-8CE2-DB04B98B1BA1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Repositories", "SocialNetwork.Messaging.Repositories\SocialNetwork.Messaging.Repositories.csproj", "{47FB5A6F-EEEE-4E20-BA80-513C84F56054}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Messaging.Repositories", "src\Messaging\SocialNetwork.Messaging.Repositories\SocialNetwork.Messaging.Repositories.csproj", "{47FB5A6F-EEEE-4E20-BA80-513C84F56054}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.UnitTests", "SocialNetwork.Profile.UnitTests\SocialNetwork.Profile.UnitTests.csproj", "{7F4736F6-8F61-429B-B167-97667D36C513}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Profile.UnitTests", "tests\SocialNetwork.Profile.UnitTests\SocialNetwork.Profile.UnitTests.csproj", "{7F4736F6-8F61-429B-B167-97667D36C513}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Localization", "SocialNetwork.Localization\SocialNetwork.Localization.csproj", "{E67C51FB-7B6E-483A-B2A4-C3F6F381145D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialNetwork.Localization", "src\Shared\SocialNetwork.Localization\SocialNetwork.Localization.csproj", "{E67C51FB-7B6E-483A-B2A4-C3F6F381145D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{81A73C49-2C10-4369-B360-841BD69424B8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{A25E5C60-71A0-4ABA-9189-636720FDDA90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "web", "web", "{1E53C5A4-CC78-4626-BBF9-DDB506DE9E27}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -351,7 +355,6 @@ Global
 		{E67C51FB-7B6E-483A-B2A4-C3F6F381145D}.Release|x64.Build.0 = Release|Any CPU
 		{E67C51FB-7B6E-483A-B2A4-C3F6F381145D}.Release|x86.ActiveCfg = Release|Any CPU
 		{E67C51FB-7B6E-483A-B2A4-C3F6F381145D}.Release|x86.Build.0 = Release|Any CPU
-		{E67C51FB-7B6E-483A-B2A4-C3F6F381145D} = {7B2D4E91-3C58-4F0A-9E16-5A8D2C7F4B30}
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -363,22 +366,27 @@ Global
 		{A367D62D-A749-49F6-9FB5-DFBFA724322F} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
 		{71DE4168-BF98-4E5E-9483-A432D9DBDF7E} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
 		{1A3636A5-7618-41F0-8A7F-1D53B7E72FF7} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
-		{F198C6F0-3DB6-4CE5-8A56-4D07D489012C} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
+		{1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB} = {81A73C49-2C10-4369-B360-841BD69424B8}
 		{DC3BDF0B-C09E-4B56-86BC-837FC27D55D9} = {1767C5E8-F3DD-4D2D-8930-2274BEA6F4CB}
+		{46E2548A-3C35-BD68-F1C4-67BA357D59BD} = {81A73C49-2C10-4369-B360-841BD69424B8}
 		{523F7575-B8E1-40EE-B783-A423B0F9D866} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
 		{E9BE6382-A3DB-46D5-8B03-FDF80A65EF44} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
-		{D3E63236-71F8-4287-EA5F-5EA05D9C6DFF} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
-		{00329E4C-30EC-4AAF-A947-AAE9DC49D596} = {D3E63236-71F8-4287-EA5F-5EA05D9C6DFF}
+		{00329E4C-30EC-4AAF-A947-AAE9DC49D596} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
 		{92754685-6A35-4B2B-8792-53E024574EDF} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
 		{6FDBAC89-B6B8-40A0-9E2D-4FFC46744636} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
 		{3D91612A-D6CA-48B0-BCFC-926303077872} = {46E2548A-3C35-BD68-F1C4-67BA357D59BD}
-		{6AA7E348-D73A-4030-8B0E-32653506298A} = {D3E63236-71F8-4287-EA5F-5EA05D9C6DFF}
+		{6AA7E348-D73A-4030-8B0E-32653506298A} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
+		{2CF5D265-1A45-4B73-968A-9E31ACD66317} = {A25E5C60-71A0-4ABA-9189-636720FDDA90}
+		{A8DE185C-BE98-6BF3-4B5D-C0A18AF059B8} = {1E53C5A4-CC78-4626-BBF9-DDB506DE9E27}
+		{AA81E3CF-C1BB-70B4-13CB-5131BB298347} = {81A73C49-2C10-4369-B360-841BD69424B8}
 		{4403C813-FBB7-4830-958E-A162C229058F} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
 		{5F79011A-2A22-454A-A10F-B3518E0102C4} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
 		{8CF228D1-EB9A-4D28-B16B-7753F31CF9F5} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
 		{1E3A1B56-3572-4D67-8CE2-DB04B98B1BA1} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
 		{47FB5A6F-EEEE-4E20-BA80-513C84F56054} = {AA81E3CF-C1BB-70B4-13CB-5131BB298347}
-		{7F4736F6-8F61-429B-B167-97667D36C513} = {D3E63236-71F8-4287-EA5F-5EA05D9C6DFF}
+		{7F4736F6-8F61-429B-B167-97667D36C513} = {F198C6F0-3DB6-4CE5-8A56-4D07D489012C}
+		{E67C51FB-7B6E-483A-B2A4-C3F6F381145D} = {A25E5C60-71A0-4ABA-9189-636720FDDA90}
+		{A25E5C60-71A0-4ABA-9189-636720FDDA90} = {81A73C49-2C10-4369-B360-841BD69424B8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {95DE9DAB-B514-4C6E-9BCB-434762CC9E70}
