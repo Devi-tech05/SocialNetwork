@@ -15,6 +15,8 @@ using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Microsoft.Extensions.Localization;
+using SocialNetwork.Auth.Services.Localization;
 
 namespace SocialNetwork.Auth.Services
 {
@@ -25,6 +27,7 @@ namespace SocialNetwork.Auth.Services
         private readonly TimeProvider _timeProvider;
         private readonly IEmailSender _emailSender;
         private readonly ILogger<RegistrationService> _logger;
+        private readonly IStringLocalizer<EmailTexts> _localizer;
 
         private const int NameMinLength = 2;
         private const int NameMaxLength = 50;
@@ -38,13 +41,14 @@ namespace SocialNetwork.Auth.Services
         private static readonly TimeSpan ResendCooldown = TimeSpan.FromSeconds(40);
 
         public RegistrationService(IPasswordHasher passwordHasher, IUnitOfWork uow, TimeProvider timeProvider,
-            IEmailSender emailSender, ILogger<RegistrationService> logger)
+            IEmailSender emailSender, ILogger<RegistrationService> logger, IStringLocalizer<EmailTexts> localizer)
         {
             _passwordHasher = passwordHasher;
             _uow = uow;
             _timeProvider = timeProvider;
             _emailSender = emailSender;
             _logger = logger;
+            _localizer = localizer;
         }
 
         public async Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken ct)
@@ -211,8 +215,8 @@ namespace SocialNetwork.Auth.Services
             {
                 await _emailSender.SendAsync(
                     pending.Email,
-                    "SocialNetwork — ელფოსტის დადასტურება",
-                    $"თქვენი დადასტურების კოდია: {code}\nკოდი მოქმედებს {CodeLifetime.TotalMinutes} წუთი.",
+                    _localizer["VerifySubject"],
+                    _localizer["VerifyBody", code, CodeLifetime.TotalMinutes],
                     ct);
             }
             catch (Exception ex)

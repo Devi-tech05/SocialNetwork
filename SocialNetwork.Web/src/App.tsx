@@ -4,6 +4,7 @@ import { logout } from './api/auth';
 import type { UserProfile } from './api/profiles';
 import { getProfile } from './api/profiles';
 import { useAuth } from './auth/AuthContext';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { LoginPage } from './pages/LoginPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -59,16 +60,19 @@ export default function App()
         <>
             <header className="app-header">
                 <strong>სოციალური ქსელი</strong>
-                {loading
-                    ? null
-                    : session
-                    ? <UserMenu userId={session.userId} />
-                    : (
-                        <nav>
-                            <Link to="/login">შესვლა</Link>
-                            <Link to="/register">რეგისტრაცია</Link>
-                        </nav>
-                    )}
+                <div className="header-actions">
+                    <LanguageSwitcher />
+                    {loading
+                        ? null
+                        : session
+                        ? <UserMenu userId={session.userId} />
+                        : (
+                            <nav>
+                                <Link to="/login">შესვლა</Link>
+                                <Link to="/register">რეგისტრაცია</Link>
+                            </nav>
+                        )}
+                </div>
             </header>
             {loading ? <p>იტვირთება...</p> : (
                 <Routes>

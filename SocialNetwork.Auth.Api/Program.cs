@@ -3,6 +3,7 @@ using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Repositories;
 using SocialNetwork.Auth.Repositories.Outbox;
 using SocialNetwork.Auth.Services;
+using SocialNetwork.Localization;
 using SocialNetwork.EventBus;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,8 +24,11 @@ builder.Services.AddAuthServices();
 builder.AddRabbitMQClient("rabbitmq");
 builder.Services.AddOutboxPublisher<OutboxStore>(AuthEvents.Exchange);
 
+builder.Services.AddSocialNetworkLocalization();
+
 var app = builder.Build();
 
+app.UseSocialNetworkLocalization();
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())

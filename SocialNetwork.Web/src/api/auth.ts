@@ -1,3 +1,5 @@
+import { getLanguage } from '../language';
+
 export interface RegisterRequest
 {
     email: string;
@@ -33,7 +35,7 @@ export async function register(request: RegisterRequest): Promise<RegisterResult
     {
         const response = await fetch('/api/auth/register', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept-Language': getLanguage() },
             body: JSON.stringify({ ...request, dateOfBirth: request.dateOfBirth || null }),
         });
 
@@ -160,7 +162,7 @@ export async function resendCode(email: string): Promise<boolean>
     {
         const response = await fetch('/api/auth/resend-code', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept-Language': getLanguage() },
             body: JSON.stringify({ email }),
         });
 
