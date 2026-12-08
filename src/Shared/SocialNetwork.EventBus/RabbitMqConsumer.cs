@@ -4,9 +4,10 @@ using Microsoft.Extensions.Logging;
 using System.Text.Json;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using SocialNetwork.EventBus.Connection;
+using SocialNetwork.EventBus.Abstractions;
+using SocialNetwork.EventBus.Exceptions;
 
-namespace SocialNetwork.EventBus.Consuming;
+namespace SocialNetwork.EventBus;
 
 public abstract class RabbitMqConsumer(
     IRabbitMqConnectionProvider connections,
@@ -56,22 +57,22 @@ public abstract class RabbitMqConsumer(
             catch (Exception ex)
             {
                 logger.LogError(ex, "Could not start consumer for {Queue}; retrying in {Delay}.", QueueName, RetryDelay);
-                try 
-                { 
-                    await Task.Delay(RetryDelay, stoppingToken); 
+                try
+                {
+                    await Task.Delay(RetryDelay, stoppingToken);
                 }
-                catch (OperationCanceledException) 
-                { 
-                    return; 
+                catch (OperationCanceledException)
+                {
+                    return;
                 }
             }
         }
 
         await using (channel)
         {
-            try 
-            { 
-                await Task.Delay(Timeout.Infinite, stoppingToken); 
+            try
+            {
+                await Task.Delay(Timeout.Infinite, stoppingToken);
             }
             catch (OperationCanceledException) { }
         }

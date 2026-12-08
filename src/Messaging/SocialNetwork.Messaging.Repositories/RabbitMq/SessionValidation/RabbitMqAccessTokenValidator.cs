@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
-using SocialNetwork.EventBus.Connection;
+using SocialNetwork.EventBus.Abstractions;
 using SocialNetwork.Messaging.Services.Abstractions.Integration;
 using SocialNetwork.Auth.Contracts.SessionValidation;
 using SocialNetwork.Messaging.Services.Exceptions;

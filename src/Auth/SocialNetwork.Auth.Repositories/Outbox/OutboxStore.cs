@@ -1,5 +1,6 @@
 using SocialNetwork.Auth.Entities;
 using SocialNetwork.Auth.Entities.Interfaces;
+using SocialNetwork.EventBus.Abstractions;
 using SocialNetwork.EventBus.Outbox;
 
 namespace SocialNetwork.Auth.Repositories.Outbox;

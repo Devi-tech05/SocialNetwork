@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
-using SocialNetwork.EventBus.Connection;
+using SocialNetwork.EventBus.Abstractions;
 using SocialNetwork.Messaging.Contracts.Events;
 
 namespace SocialNetwork.Messaging.Repositories.RabbitMq.Outbox;

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using SocialNetwork.EventBus.Abstractions;
 using SocialNetwork.EventBus.Outbox;
 using SocialNetwork.Messaging.Entities;
 using SocialNetwork.Messaging.Services.Abstractions.Persistence;

@@ -2,8 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Contracts.Events.Lifecycle;
-using SocialNetwork.EventBus.Connection;
-using SocialNetwork.EventBus.Consuming;
+using SocialNetwork.EventBus;
+using SocialNetwork.EventBus.Abstractions;
+using SocialNetwork.EventBus.Exceptions;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 
 namespace SocialNetwork.Messaging.Repositories.RabbitMq.Consumers;

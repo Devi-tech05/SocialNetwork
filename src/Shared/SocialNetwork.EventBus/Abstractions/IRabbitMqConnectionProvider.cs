@@ -1,6 +1,6 @@
 ﻿using RabbitMQ.Client;
 
-namespace SocialNetwork.EventBus.Connection;
+namespace SocialNetwork.EventBus.Abstractions;
 
 public interface IRabbitMqConnectionProvider
 {

@@ -2,11 +2,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Contracts.Events.Lifecycle;
-using SocialNetwork.EventBus.Connection;
-using SocialNetwork.EventBus.Consuming;
+using SocialNetwork.EventBus;
+using SocialNetwork.EventBus.Abstractions;
+using SocialNetwork.EventBus.Exceptions;
 using SocialNetwork.Profile.Application.Abstractions.Services;
 
-namespace SocialNetwork.Profile.Infrastructure.RabbitMq.Consumers;
+namespace SocialNetwork.Profile.Infrastructure.RabbitMq;
 
 public sealed class AuthEventsConsumer(
     IRabbitMqConnectionProvider connections,
@@ -17,8 +18,8 @@ public sealed class AuthEventsConsumer(
     protected override string QueueName => "profile.auth-events";
     protected override string Exchange => AuthEvents.Exchange;
     protected override IReadOnlyCollection<string> RoutingKeys =>
-        [AuthEvents.RoutingKeys.UserRegistered, 
-        AuthEvents.RoutingKeys.UserDeactivated, 
+        [AuthEvents.RoutingKeys.UserRegistered,
+        AuthEvents.RoutingKeys.UserDeactivated,
         AuthEvents.RoutingKeys.UserActivated];
 
     protected override Task HandleAsync(
@@ -29,9 +30,9 @@ public sealed class AuthEventsConsumer(
 
         return routingKey switch
         {
-            AuthEvents.RoutingKeys.UserRegistered  => handler.HandleUserRegisteredAsync(messageId, Deserialize<UserRegisteredEvent>(body), ct),
+            AuthEvents.RoutingKeys.UserRegistered => handler.HandleUserRegisteredAsync(messageId, Deserialize<UserRegisteredEvent>(body), ct),
             AuthEvents.RoutingKeys.UserDeactivated => handler.HandleUserDeactivatedAsync(messageId, Deserialize<UserDeactivatedEvent>(body), ct),
-            AuthEvents.RoutingKeys.UserActivated   => handler.HandleUserActivatedAsync(messageId, Deserialize<UserActivatedEvent>(body), ct),
+            AuthEvents.RoutingKeys.UserActivated => handler.HandleUserActivatedAsync(messageId, Deserialize<UserActivatedEvent>(body), ct),
             _ => throw new InvalidMessageException($"Unknown routing key '{routingKey}'.")
         };
     }

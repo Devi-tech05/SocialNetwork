@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using SocialNetwork.EventBus.Connection;
-using SocialNetwork.EventBus.Consuming;
+using SocialNetwork.EventBus.Abstractions;
 using SocialNetwork.EventBus.Outbox;
 
 namespace SocialNetwork.EventBus;

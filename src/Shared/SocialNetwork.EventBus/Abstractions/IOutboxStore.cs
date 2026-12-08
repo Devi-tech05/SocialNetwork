@@ -1,4 +1,6 @@
-﻿namespace SocialNetwork.EventBus.Outbox;
+﻿using SocialNetwork.EventBus.Outbox;
+
+namespace SocialNetwork.EventBus.Abstractions;
 
 public interface IOutboxStore
 {

@@ -1,7 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using SocialNetwork.EventBus.Connection;
-using SocialNetwork.EventBus.Consuming;
+using SocialNetwork.EventBus;
+using SocialNetwork.EventBus.Abstractions;
+using SocialNetwork.EventBus.Exceptions;
 using SocialNetwork.Messaging.Repositories.RabbitMq.Events;
 using SocialNetwork.Messaging.Services.Abstractions.Services;
 

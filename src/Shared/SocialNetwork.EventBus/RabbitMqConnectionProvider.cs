@@ -1,6 +1,7 @@
 ﻿using RabbitMQ.Client;
+using SocialNetwork.EventBus.Abstractions;
 
-namespace SocialNetwork.EventBus.Connection;
+namespace SocialNetwork.EventBus;
 
 internal sealed class RabbitMqConnectionProvider(IConnectionFactory factory) : IRabbitMqConnectionProvider, IAsyncDisposable // amis gareshe DI ar daxuravs connection-s
 {

@@ -5,9 +5,10 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Exceptions;
-using SocialNetwork.EventBus.Connection;
+using SocialNetwork.EventBus.Abstractions;
 
 namespace SocialNetwork.EventBus.Outbox;
+
 public sealed class OutboxPublisher(
     IRabbitMqConnectionProvider connections,
     IServiceScopeFactory scopeFactory,
@@ -15,52 +16,53 @@ public sealed class OutboxPublisher(
     ILogger<OutboxPublisher> logger) : BackgroundService
 {
     private readonly OutboxOptions _options = options.Value;
+    private IChannel? _channel;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(_options.PollInterval);
-        IChannel? channel = null;
 
         try
         {
             do
             {
-                try
-                {
-                    channel ??= await OpenChannelAsync(stoppingToken);
-
-                    int count;
-                    do
-                    {
-                        count = await PublishBatchAsync(channel, stoppingToken);
-                    }
-                    while (count == _options.BatchSize);
-                }
-                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
-                {
-                    break;
-                }
-                catch (Exception ex)
-                {
-                    logger.LogError(ex, "Outbox publishing failed; retrying on next tick.");
-                    if (channel is not null)
-                    {
-                        await SafeDisposeAsync(channel);
-                        channel = null;
-                    }
-                }
+                await PublishPendingAsync(stoppingToken);
             }
             while (await timer.WaitForNextTickAsync(stoppingToken));
         }
-        catch (OperationCanceledException) 
+        catch (OperationCanceledException)
         {
             // აპი ითიშება: ნორმალური გაჩერებაა, შეცდომა არ არის.
         }
         finally
         {
-            if (channel is not null)
+            if (_channel is not null)
             {
-                await SafeDisposeAsync(channel);
+                await SafeDisposeAsync(_channel);
+            }
+        }
+    }
+
+    private async Task PublishPendingAsync(CancellationToken ct)
+    {
+        try
+        {
+            _channel ??= await OpenChannelAsync(ct);
+
+            int count;
+            do
+            {
+                count = await PublishBatchAsync(_channel, ct);
+            }
+            while (count == _options.BatchSize);
+        }
+        catch (Exception ex) when (!(ex is OperationCanceledException && ct.IsCancellationRequested))
+        {
+            logger.LogError(ex, "Outbox publishing failed; retrying on next tick.");
+            if (_channel is not null)
+            {
+                await SafeDisposeAsync(_channel);
+                _channel = null;
             }
         }
     }
@@ -80,7 +82,6 @@ public sealed class OutboxPublisher(
 
         return channel;
     }
-
     private async Task<int> PublishBatchAsync(IChannel channel, CancellationToken ct)
     {
         await using var scope = scopeFactory.CreateAsyncScope();
