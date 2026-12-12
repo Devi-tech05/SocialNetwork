@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Entities;
-using SocialNetwork.Auth.Entities.Constants;
 
 namespace SocialNetwork.Auth.Repositories.Database.Configurations;
 

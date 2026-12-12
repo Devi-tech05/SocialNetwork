@@ -9,13 +9,14 @@ using SocialNetwork.Auth.Entities.Exceptions;
 using SocialNetwork.Auth.Services.Models;
 using SocialNetwork.Auth.Services.Security;
 using Microsoft.Extensions.Logging;
-using SocialNetwork.Auth.Entities.Constants;
 using SocialNetwork.Auth.Entities;
 using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Services.Localization;
 
 namespace SocialNetwork.Auth.Services
@@ -28,6 +29,8 @@ namespace SocialNetwork.Auth.Services
         private readonly IEmailSender _emailSender;
         private readonly ILogger<RegistrationService> _logger;
         private readonly IStringLocalizer<EmailTexts> _localizer;
+        private readonly IAccessTokenFactory _accessTokenFactory;
+        private readonly JwtOptions _jwtOptions;
 
         private const int NameMinLength = 2;
         private const int NameMaxLength = 50;
@@ -41,7 +44,8 @@ namespace SocialNetwork.Auth.Services
         private static readonly TimeSpan ResendCooldown = TimeSpan.FromSeconds(40);
 
         public RegistrationService(IPasswordHasher passwordHasher, IUnitOfWork uow, TimeProvider timeProvider,
-            IEmailSender emailSender, ILogger<RegistrationService> logger, IStringLocalizer<EmailTexts> localizer)
+            IEmailSender emailSender, ILogger<RegistrationService> logger, IStringLocalizer<EmailTexts> localizer,
+            IAccessTokenFactory accessTokenFactory, IOptions<JwtOptions> jwtOptions)
         {
             _passwordHasher = passwordHasher;
             _uow = uow;
@@ -49,6 +53,8 @@ namespace SocialNetwork.Auth.Services
             _emailSender = emailSender;
             _logger = logger;
             _localizer = localizer;
+            _accessTokenFactory = accessTokenFactory;
+            _jwtOptions = jwtOptions.Value;
         }
 
         public async Task<RegisterResponse> RegisterAsync(RegisterRequest request, CancellationToken ct)
@@ -154,7 +160,7 @@ namespace SocialNetwork.Auth.Services
                 OccurredAt = timeNow
             }, ct);
 
-            var (session, token) = SessionTokens.CreateSession(user.Id, timeNow);
+            var (session, refreshToken) = SessionTokens.CreateSession(user.Id, timeNow, _jwtOptions.RefreshTokenLifetime);
             await _uow.Sessions.AddAsync(session, ct);
 
             _uow.PendingRegistrations.Remove(pending);
@@ -168,7 +174,9 @@ namespace SocialNetwork.Auth.Services
                 throw new ConflictException("Email is already in use.");
             }
 
-            return new AuthResult(user.Id, token, session.ExpiresAt);
+            var accessToken = _accessTokenFactory.Create(user, [userRole.Name]);
+
+            return new AuthResult(user.Id, accessToken.Value, accessToken.ExpiresAt, refreshToken);
         }
 
         public async Task ResendCodeAsync(ResendCodeRequest request, CancellationToken ct)
@@ -237,19 +245,19 @@ namespace SocialNetwork.Auth.Services
         {
             var errors = new Dictionary<string, string[]>();
 
-            if (email.Length == 0 || email.Length > EmailMaxLength 
+            if (email.Length == 0 || email.Length > EmailMaxLength
                 || !MailAddress.TryCreate(email, out var parsed) || parsed.Address != email)
             {
                 errors[nameof(RegisterRequest.Email)] = ["Invalid email address."];
             }
 
-            if (string.IsNullOrEmpty(password) || password.Length < PasswordMinLength 
+            if (string.IsNullOrEmpty(password) || password.Length < PasswordMinLength
                 || !password.Any(char.IsAsciiLetterUpper)
                 || !password.Any(char.IsAsciiLetterLower)
                 || !password.Any(char.IsAsciiDigit)
                 || password.All(char.IsAsciiLetterOrDigit))
             {
-                errors[nameof(RegisterRequest.Password)] = 
+                errors[nameof(RegisterRequest.Password)] =
                     ["Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character."];
             }
 
@@ -285,6 +293,6 @@ namespace SocialNetwork.Auth.Services
             {
                 throw new RequestValidateException(errors);
             }
-        } 
+        }
     }
 }

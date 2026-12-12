@@ -18,9 +18,5 @@ public static class MessagingTopology
     public static class Auth
     {
         public const string UserStatusQueue = "messaging.auth.user-status";
-
-        public const string SessionValidationQueue = "auth.session.validate";
-
-        public const string SessionValidationRequestType = "session.validate";
     }
 }

@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Options;
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Contracts.Requests;
 using SocialNetwork.Auth.Contracts.Responses;
 using SocialNetwork.Auth.Entities.Enums;
@@ -14,15 +16,20 @@ namespace SocialNetwork.Auth.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly IUnitOfWork _uow;
         private readonly TimeProvider _timeProvider;
+        private readonly IAccessTokenFactory _accessTokenFactory;
+        private readonly JwtOptions _jwtOptions;
 
         private const int MaxFailedAttempts = 5;
         private static readonly TimeSpan LockoutDuration = TimeSpan.FromMinutes(15);
 
-        public AuthService(IPasswordHasher passwordHasher, IUnitOfWork uow, TimeProvider timeProvider)
+        public AuthService(IPasswordHasher passwordHasher, IUnitOfWork uow, TimeProvider timeProvider,
+            IAccessTokenFactory accessTokenFactory, IOptions<JwtOptions> jwtOptions)
         {
             _passwordHasher = passwordHasher;
             _uow = uow;
             _timeProvider = timeProvider;
+            _accessTokenFactory = accessTokenFactory;
+            _jwtOptions = jwtOptions.Value;
         }
 
         public async Task<AuthResult> LoginAsync(LoginRequest request, CancellationToken ct)
@@ -61,21 +68,60 @@ namespace SocialNetwork.Auth.Services
             user.AccessFailedCount = 0;
             user.LockoutEnd = null;
 
-            var (session, token) = SessionTokens.CreateSession(user.Id, timeNow);
+            var roles = await _uow.UserRoles.GetRoleNamesAsync(user.Id, ct);
+
+            var (session, refreshToken) = SessionTokens.CreateSession(user.Id, timeNow, _jwtOptions.RefreshTokenLifetime);
             await _uow.Sessions.AddAsync(session, ct);
             await _uow.SaveChangesAsync(ct);
 
-            return new AuthResult(user.Id, token, session.ExpiresAt);
+            var accessToken = _accessTokenFactory.Create(user, roles);
+
+            return new AuthResult(user.Id, accessToken.Value, accessToken.ExpiresAt, refreshToken);
         }
 
-        public async Task LogoutAsync(string? token, CancellationToken ct)
+        public async Task<AuthResult> RefreshAsync(RefreshRequest request, CancellationToken ct)
         {
-            if (string.IsNullOrEmpty(token))
+            if (string.IsNullOrEmpty(request.RefreshToken))
+            {
+                throw InvalidRefreshToken();
+            }
+
+            var timeNow = _timeProvider.GetUtcNow().UtcDateTime;
+
+            var session = await _uow.Sessions.GetByTokenHashWithUserAsync(SessionTokens.Hash(request.RefreshToken), ct);
+
+            if (session is null ||
+                session.RevokedAt is not null ||
+                session.ExpiresAt <= timeNow ||
+                !session.User.IsActive)
+            {
+                throw InvalidRefreshToken();
+            }
+
+            // თუ პარალელურმა მოთხოვნამ უკვე გააუქმა, ეს ტოკენი უკვე გამოყენებულია
+            if (!await _uow.Sessions.TryRevokeAsync(session.Id, timeNow, SessionRevokeReason.Rotated, ct))
+            {
+                throw InvalidRefreshToken();
+            }
+
+            var (newSession, refreshToken) = SessionTokens.CreateSession(session.UserId, timeNow, _jwtOptions.RefreshTokenLifetime);
+            await _uow.Sessions.AddAsync(newSession, ct);
+            await _uow.SaveChangesAsync(ct);
+
+            var roles = session.User.UserRoles.Select(ur => ur.Role.Name);
+            var accessToken = _accessTokenFactory.Create(session.User, roles);
+
+            return new AuthResult(session.UserId, accessToken.Value, accessToken.ExpiresAt, refreshToken);
+        }
+
+        public async Task LogoutAsync(string? refreshToken, CancellationToken ct)
+        {
+            if (string.IsNullOrEmpty(refreshToken))
             {
                 return;
             }
 
-            var tokenHash = SessionTokens.Hash(token);
+            var tokenHash = SessionTokens.Hash(refreshToken);
             var session = await _uow.Sessions.FirstOrDefaultAsync(s => s.TokenHash == tokenHash, ct);
 
             if (session is null || session.RevokedAt is not null)
@@ -88,23 +134,18 @@ namespace SocialNetwork.Auth.Services
             await _uow.SaveChangesAsync(ct);
         }
 
-        public async Task<MeResponse> GetMeAsync(string? token, CancellationToken ct)
+        public async Task<MeResponse> GetMeAsync(Guid userId, CancellationToken ct)
         {
-            if (string.IsNullOrEmpty(token))
+            var user = await _uow.Users.GetByIdAsync(userId, ct);
+
+            if (user is null || !user.IsActive)
             {
                 throw new UnauthorizedException("Authentication is required.");
             }
 
-            var timeNow = _timeProvider.GetUtcNow().UtcDateTime;
-
-            var session = await _uow.Sessions.GetByTokenHashWithUserAsync(SessionTokens.Hash(token), ct);
-
-            if (session is null || session.RevokedAt is not null || session.ExpiresAt <= timeNow || !session.User.IsActive)
-            {
-                throw new UnauthorizedException("Invalid or expired session.");
-            }
-
-            return new MeResponse(session.User.Id, session.User.Email);
+            return new MeResponse(user.Id, user.Email);
         }
+
+        private static UnauthorizedException InvalidRefreshToken() => new("Invalid or expired refresh token.");
     }
 }

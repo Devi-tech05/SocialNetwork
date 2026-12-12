@@ -10,14 +10,11 @@ public sealed class RabbitMqOptions
 
     public TimeSpan ConnectionTimeout { get; set; } = TimeSpan.FromSeconds(5);
 
-    public TimeSpan SessionValidationTimeout { get; set; } = TimeSpan.FromSeconds(5);
-
     public int OutboxMaxAttempts { get; set; } = 10;
 
     public bool HasValidLimits()
     {
         return OutboxMaxAttempts > 0
-            && ConnectionTimeout > TimeSpan.Zero
-            && SessionValidationTimeout > TimeSpan.Zero;
+            && ConnectionTimeout > TimeSpan.Zero;
     }
 }

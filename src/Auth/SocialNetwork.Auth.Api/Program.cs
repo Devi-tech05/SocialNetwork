@@ -1,4 +1,8 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using SocialNetwork.Auth.Api.ExceptionHandling;
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Contracts.Events;
 using SocialNetwork.Auth.Repositories;
 using SocialNetwork.Auth.Repositories.Outbox;
@@ -20,6 +24,35 @@ builder.Services.AddAuthRepositories(
         ?? throw new InvalidOperationException("Connection string 'AuthDb' is not configured."));
 
 builder.Services.AddAuthServices();
+
+var jwtSection = builder.Configuration.GetSection(JwtOptions.SectionName);
+var jwtOptions = jwtSection.Get<JwtOptions>() ?? new JwtOptions();
+
+if (Encoding.UTF8.GetByteCount(jwtOptions.Key) < 32)
+{
+    throw new InvalidOperationException("'Jwt:Key' is not configured or is shorter than 32 bytes.");
+}
+
+builder.Services.Configure<JwtOptions>(jwtSection);
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new()
+        {
+            ValidIssuer = jwtOptions.Issuer,
+            ValidAudience = jwtOptions.Audience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key)),
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ClockSkew = TimeSpan.FromSeconds(30),
+            NameClaimType = AuthClaimNames.Subject,
+            RoleClaimType = AuthClaimNames.Role
+        };
+    });
 
 builder.AddRabbitMQClient("rabbitmq");
 builder.Services.AddOutboxPublisher<OutboxStore>(AuthEvents.Exchange);
@@ -46,6 +79,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

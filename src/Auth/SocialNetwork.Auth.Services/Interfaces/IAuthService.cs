@@ -8,8 +8,10 @@ namespace SocialNetwork.Auth.Services.Interfaces
     {
         Task<AuthResult> LoginAsync(LoginRequest request, CancellationToken ct);
 
-        Task LogoutAsync(string? token, CancellationToken ct);
+        Task<AuthResult> RefreshAsync(RefreshRequest request, CancellationToken ct);
 
-        Task<MeResponse> GetMeAsync(string? token, CancellationToken ct);
+        Task LogoutAsync(string? refreshToken, CancellationToken ct);
+
+        Task<MeResponse> GetMeAsync(Guid userId, CancellationToken ct);
     }
 }

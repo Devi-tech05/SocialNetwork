@@ -8,9 +8,7 @@ namespace SocialNetwork.Auth.Services.Security;
 
 public static class SessionTokens
 {
-    public static readonly TimeSpan Lifetime = TimeSpan.FromDays(7);
-
-    public static (Session Session, string Token) CreateSession(Guid userId, DateTime utcNow)
+    public static (Session Session, string Token) CreateSession(Guid userId, DateTime utcNow, TimeSpan lifetime)
     {
         var token = Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32));
 
@@ -20,7 +18,7 @@ public static class SessionTokens
             TokenHash = Hash(token),
             ClientApp = ClientApp.Web,
             CreatedAt = utcNow,
-            ExpiresAt = utcNow.Add(Lifetime)
+            ExpiresAt = utcNow.Add(lifetime)
         };
 
         return (session, token);

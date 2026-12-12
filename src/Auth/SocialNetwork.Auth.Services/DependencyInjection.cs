@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.AddScoped<IRegistrationService, RegistrationService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
+        services.AddSingleton<IAccessTokenFactory, AccessTokenFactory>();
         services.AddSingleton<IEmailSender, SmtpEmailSender>();
         services.AddOptions<EmailOptions>().BindConfiguration(EmailOptions.SectionName);
         services.TryAddSingleton(TimeProvider.System);

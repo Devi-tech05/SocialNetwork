@@ -104,6 +104,38 @@ public class SessionRepositoryTests : IClassFixture<AuthDatabaseFixture>, IDispo
         Assert.Empty(result);
     }
 
+    [Fact]
+    public async Task TryRevokeAsync_ActiveSession_RevokesAndReturnsTrue()
+    {
+        // Arrange
+        var user = await SeedUserAsync();
+        var session = await SeedSessionAsync(user.Id);
+        // Act
+        var result = await _repository.TryRevokeAsync(session.Id, Now, SessionRevokeReason.Rotated);
+        // Assert
+        await using var context = _fixture.CreateContext();
+        var stored = await context.Sessions.FindAsync(session.Id);
+        Assert.True(result);
+        Assert.Equal(Now, stored?.RevokedAt);
+        Assert.Equal(SessionRevokeReason.Rotated, stored?.RevokeReason);
+    }
+
+    [Fact]
+    public async Task TryRevokeAsync_AlreadyRevokedSession_ReturnsFalse()
+    {
+        // Arrange
+        var user = await SeedUserAsync();
+        var revokedAt = Now.AddHours(-1);
+        var session = await SeedSessionAsync(user.Id, revokedAt: revokedAt);
+        // Act
+        var result = await _repository.TryRevokeAsync(session.Id, Now, SessionRevokeReason.Rotated);
+        // Assert
+        await using var context = _fixture.CreateContext();
+        var stored = await context.Sessions.FindAsync(session.Id);
+        Assert.False(result);
+        Assert.Equal(revokedAt, stored?.RevokedAt);
+    }
+
     private async Task<User> SeedUserAsync()
     {
         var email = $"{Guid.NewGuid():N}@test.com";

@@ -1,4 +1,4 @@
-﻿namespace SocialNetwork.Auth.Entities.Constants;
+﻿namespace SocialNetwork.Auth.Contracts.Authentication;
 
 public static class RoleNames
 {

@@ -1,5 +1,7 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SocialNetwork.Auth.Api.Authentication;
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Contracts.Requests;
 using SocialNetwork.Auth.Contracts.Responses;
 using SocialNetwork.Auth.Services.Interfaces;
@@ -24,7 +26,7 @@ public class AuthController(IRegistrationService registrationService, IAuthServi
     {
         var result = await registrationService.ConfirmEmailAsync(request, ct);
 
-        return Ok(SignIn(result));
+        return Ok(ToResponse(result));
     }
 
     [HttpPost("resend-code")]
@@ -40,30 +42,35 @@ public class AuthController(IRegistrationService registrationService, IAuthServi
     {
         var result = await authService.LoginAsync(request, ct);
 
-        return Ok(SignIn(result));
+        return Ok(ToResponse(result));
+    }
+
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh(RefreshRequest request, CancellationToken ct)
+    {
+        var result = await authService.RefreshAsync(request, ct);
+
+        return Ok(ToResponse(result));
     }
 
     [HttpPost("logout")]
-    public async Task<IActionResult> Logout(CancellationToken ct)
+    public async Task<IActionResult> Logout(LogoutRequest request, CancellationToken ct)
     {
-        await authService.LogoutAsync(SessionCookie.Read(Request), ct);
-        SessionCookie.Delete(Response);
+        await authService.LogoutAsync(request.RefreshToken, ct);
 
         return NoContent();
     }
 
+    [Authorize]
     [HttpGet("me")]
     public async Task<IActionResult> Me(CancellationToken ct)
     {
-        var response = await authService.GetMeAsync(SessionCookie.Read(Request), ct);
+        var userId = Guid.Parse(User.FindFirstValue(AuthClaimNames.Subject)!);
+        var response = await authService.GetMeAsync(userId, ct);
 
         return Ok(response);
     }
 
-    private AuthResponse SignIn(AuthResult result)
-    {
-        SessionCookie.Append(Response, result.Token, result.ExpiresAt);
-
-        return new AuthResponse(result.UserId, result.ExpiresAt);
-    }
+    private static AuthResponse ToResponse(AuthResult result) =>
+        new(result.UserId, result.AccessToken, result.AccessTokenExpiresAt, result.RefreshToken);
 }

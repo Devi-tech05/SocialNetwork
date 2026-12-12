@@ -1,5 +1,5 @@
+using SocialNetwork.Auth.Contracts.Authentication;
 using SocialNetwork.Auth.Entities;
-using SocialNetwork.Auth.Entities.Constants;
 using SocialNetwork.Auth.Repositories;
 using SocialNetwork.Auth.Repositories.Database;
 using SocialNetwork.Auth.Repositories.Database.Configurations;
